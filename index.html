@@ -1,4672 +1,4227 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-<meta charset="UTF-8">
-<meta
-name="viewport"
-content="width=device-width, initial-scale=1.0"
->
-<title>
-HDR and Supervisor Connect at CDMS
-</title>
-
-<link
-rel="stylesheet"
-href="style.css"
->
-
-<style>
-
-:root {
---ui-control-height: 48px;
---ui-radius: 8px;
---ui-border: #d2d2d2;
---ui-placeholder: #8a8a8a;
-}
-
-html {
-scroll-behavior: smooth;
-}
-
-button,
-input,
-select,
-textarea {
-font: inherit;
-}
-
-
-/* =====================================================
-   SIDEBAR
-   ===================================================== */
-
-.supervisor-finder {
-margin-top: 0;
-padding-top: 0;
-border-top: none;
-}
-
-.sidebar-shortcut,
-.search-button,
-.supervisor-select {
-width: 100%;
-min-height: var(--ui-control-height);
-box-sizing: border-box;
-border-radius: var(--ui-radius);
-font-size: 15px;
-}
-
-.sidebar-shortcut {
-display: flex;
-align-items: center;
-justify-content: flex-start;
-gap: 10px;
-padding: 0 14px;
-border: none;
-background: var(--wsu-red);
-color: #ffffff;
-font-weight: 700;
-line-height: 1.2;
-text-decoration: none;
-cursor: pointer;
-text-align: left;
-transition:
-background 0.2s ease,
-transform 0.2s ease,
-box-shadow 0.2s ease;
-}
-
-.sidebar-shortcut:hover,
-.sidebar-shortcut:focus-visible {
-background: var(--wsu-red-dark);
-color: #ffffff;
-text-decoration: none;
-}
-
-.sidebar-shortcut:focus-visible {
-outline: none;
-box-shadow: 0 0 0 3px rgba(153, 0, 51, 0.18);
-}
-
-.sidebar-shortcut svg {
-width: 20px;
-height: 20px;
-flex: 0 0 20px;
-fill: none;
-stroke: currentColor;
-stroke-width: 1.9;
-stroke-linecap: round;
-stroke-linejoin: round;
-}
-
-.supervisor-finder > p {
-margin-top: 13px;
-}
-
-.supervisor-select {
-display: block;
-height: var(--ui-control-height);
-padding: 0 42px 0 13px;
-border: 1px solid var(--ui-border);
-background-color: #ffffff;
-color: var(--dark);
-cursor: pointer;
-appearance: none;
--webkit-appearance: none;
-background-image:
-url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23990033' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m5 7 5 5 5-5'/%3E%3C/svg%3E");
-background-repeat: no-repeat;
-background-position: right 13px center;
-background-size: 16px;
-transition:
-border-color 0.2s ease,
-box-shadow 0.2s ease;
-}
-
-.supervisor-select:hover {
-border-color: #b7b7b7;
-}
-
-.supervisor-select:focus {
-outline: none;
-border-color: var(--wsu-red);
-box-shadow: 0 0 0 3px rgba(153, 0, 51, 0.10);
-}
-
-.supervisor-select.supervisor-highlight {
-border-color: var(--wsu-red);
-box-shadow: 0 0 0 4px rgba(153, 0, 51, 0.13);
-}
-
-
-/* Separator above PhD Researcher Profiles */
-
-.sidebar-shortcut-separator {
-margin-top: 22px;
-padding-top: 20px;
-border-top: 1px solid var(--border);
-}
-
-
-.search-button {
-display: flex;
-align-items: center;
-justify-content: center;
-height: var(--ui-control-height);
-padding: 0 14px;
-border: none;
-background: var(--wsu-red);
-color: white;
-font-weight: 700;
-cursor: pointer;
-transition:
-background 0.2s ease,
-box-shadow 0.2s ease;
-}
-
-.search-button:hover {
-background: var(--wsu-red-dark);
-}
-
-.search-button:focus-visible {
-outline: none;
-box-shadow: 0 0 0 3px rgba(153, 0, 51, 0.18);
-}
-
-.sidebar-section {
-margin-top: 28px;
-padding-top: 22px;
-border-top: 1px solid var(--border);
-}
-
-
-/* =====================================================
-   QUICK LINKS
-   ===================================================== */
-
-.quick-subtitle {
-margin-top: 20px;
-margin-bottom: 8px;
-font-size: 14px;
-font-weight: 700;
-color: var(--dark);
-}
-
-.publication-year-links {
-display: flex;
-flex-wrap: wrap;
-gap: 8px;
-margin-top: 8px;
-}
-
-.publication-year-links a {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-min-width: 52px;
-min-height: 32px;
-padding: 0 10px;
-border: 1px solid var(--wsu-red);
-border-radius: 6px;
-color: var(--wsu-red);
-font-size: 13px;
-font-weight: 700;
-text-decoration: none;
-background: white;
-}
-
-.publication-year-links a:hover {
-background: #fff3f7;
-}
-
-
-/* =====================================================
-   ROTATING TOP BANNER
-   ===================================================== */
-
-header.banner-slider {
-position: relative;
-min-height: 370px;
-padding: 45px 40px;
-display: flex;
-align-items: center;
-overflow: hidden;
-color: white;
-background: none !important;
-background-image: none !important;
-isolation: isolate;
-}
-
-.banner-slide {
-position: absolute;
-inset: 0;
-z-index: 0;
-opacity: 0;
-background-size: cover;
-background-position: center center;
-background-repeat: no-repeat;
-transition:
-opacity 1.35s ease-in-out,
-transform 6s ease;
-transform: scale(1.01);
-}
-
-.banner-slide.active {
-opacity: 1;
-transform: scale(1.035);
-}
-
-@media (min-width: 641px) {
-
-.banner-slide {
-background-position: center 20%;
-}
-
-}
-
-
-.banner-slide-1 {
-background-image:
-linear-gradient(
-90deg,
-rgba(72, 0, 24, 0.94) 0%,
-rgba(153, 0, 51, 0.78) 42%,
-rgba(60, 0, 25, 0.28) 72%,
-rgba(0, 0, 0, 0.14) 100%
-),
-url("images/cdms-banner.webp");
-
-filter:
-saturate(1.05)
-contrast(1.03);
-}
-
-
-.banner-slide-2 {
-background-image:
-linear-gradient(
-110deg,
-rgba(55, 0, 28, 0.95) 0%,
-rgba(105, 10, 55, 0.82) 40%,
-rgba(145, 0, 55, 0.48) 70%,
-rgba(25, 5, 18, 0.22) 100%
-),
-url("images/cdms-banner.webp");
-
-filter:
-saturate(0.96)
-contrast(1.07)
-brightness(0.94);
-}
-
-
-.banner-slide-3 {
-background-image:
-linear-gradient(
-105deg,
-rgba(24, 22, 24, 0.92) 0%,
-rgba(68, 15, 40, 0.76) 40%,
-rgba(153, 0, 51, 0.42) 70%,
-rgba(20, 20, 20, 0.18) 100%
-),
-url("images/cdms-banner.webp");
-
-filter:
-saturate(0.82)
-contrast(1.08)
-brightness(0.92);
-}
-
-
-header.banner-slider .header-content {
-position: relative;
-z-index: 5;
-max-width: 950px;
-}
-
-header.banner-slider .hub-title {
-margin: 0 0 16px;
-font-size: clamp(40px, 5vw, 62px);
-line-height: 1.06;
-font-weight: 800;
-color: #ffffff;
-letter-spacing: -0.7px;
-text-shadow:
-0 3px 12px rgba(0, 0, 0, 0.58);
-}
-
-header.banner-slider .school-title {
-margin: 0 0 11px;
-font-size: clamp(22px, 2.5vw, 31px);
-line-height: 1.2;
-font-weight: 600;
-color: #ffffff;
-text-shadow:
-0 2px 8px rgba(0, 0, 0, 0.52);
-}
-
-header.banner-slider .header-content p {
-margin: 0;
-font-size: 17px;
-color: rgba(255, 255, 255, 0.95);
-text-shadow:
-0 2px 7px rgba(0, 0, 0, 0.50);
-}
-
-
-.banner-indicators {
-position: absolute;
-z-index: 10;
-left: 40px;
-bottom: 22px;
-display: flex;
-gap: 8px;
-}
-
-.banner-indicator {
-width: 9px;
-height: 9px;
-padding: 0;
-border:
-1px solid rgba(255, 255, 255, 0.8);
-border-radius: 50%;
-background:
-rgba(255, 255, 255, 0.30);
-cursor: pointer;
-transition:
-width 0.25s ease,
-border-radius 0.25s ease,
-background 0.25s ease;
-}
-
-.banner-indicator.active {
-width: 27px;
-border-radius: 8px;
-background: #ffffff;
-}
-
-
-/* =====================================================
-   CARD ACTIONS
-   ===================================================== */
-
-.card-actions {
-display: flex;
-flex-wrap: wrap;
-gap: 10px;
-margin-top: 16px;
-}
-
-.card-actions a {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-min-height: 38px;
-padding: 0 14px;
-border-radius: 7px;
-text-decoration: none;
-font-weight: 700;
-box-sizing: border-box;
-}
-
-.card-actions .contact-link {
-border:
-1px solid var(--wsu-red);
-background: white;
-color: var(--wsu-red);
-}
-
-.card-actions .contact-link:hover {
-background: #fff3f7;
-}
-
-
-/* =====================================================
-   SUPERVISOR CONTACT
-   ===================================================== */
-
-.supervisor-contact {
-display: flex;
-align-items: center;
-flex-wrap: wrap;
-gap: 12px;
-margin-bottom: 24px;
-}
-
-.supervisor-contact-button {
-display: inline-flex;
-align-items: center;
-justify-content: center;
-min-height: 42px;
-padding: 0 20px;
-border-radius: 7px;
-background: var(--wsu-red);
-color: white;
-font-weight: 700;
-text-decoration: none;
-transition:
-background 0.2s ease,
-transform 0.2s ease;
-}
-
-.supervisor-contact-button:hover {
-background: var(--wsu-red-dark);
-transform: translateY(-1px);
-}
-
-.supervisor-email-text {
-color: #666666;
-font-size: 14px;
-word-break: break-word;
-}
-
-.supervisor-contact-unavailable {
-margin: 0;
-color: #777777;
-font-size: 14px;
-}
-
-
-/* =====================================================
-   SEARCH CDMS POPUP
-   ===================================================== */
-
-.cdms-search-modal {
-position: fixed;
-inset: 0;
-z-index: 6000;
-display: none;
-align-items: center;
-justify-content: center;
-padding: 24px;
-}
-
-.cdms-search-modal.active {
-display: flex;
-}
-
-.cdms-search-backdrop {
-position: absolute;
-inset: 0;
-background:
-rgba(0, 0, 0, 0.60);
-backdrop-filter:
-blur(3px);
-}
-
-.cdms-search-dialog {
-position: relative;
-z-index: 6001;
-width:
-min(760px, 100%);
-max-height: 90vh;
-overflow-y: auto;
-background: white;
-border-radius: 14px;
-padding: 34px;
-box-sizing: border-box;
-box-shadow:
-0 20px 60px rgba(0, 0, 0, 0.28);
-}
-
-.cdms-search-close {
-position: absolute;
-top: 14px;
-right: 18px;
-width: 42px;
-height: 42px;
-border: none;
-background: transparent;
-color: #555555;
-font-size: 34px;
-line-height: 1;
-cursor: pointer;
-}
-
-.cdms-search-close:hover {
-color: var(--wsu-red);
-}
-
-.cdms-search-header {
-padding-right: 48px;
-margin-bottom: 25px;
-}
-
-.cdms-search-header h2 {
-margin: 0 0 8px;
-color: var(--wsu-red);
-font-size: 30px;
-}
-
-.cdms-search-header p {
-margin: 0;
-color: #555555;
-line-height: 1.55;
-}
-
-.cdms-search-form {
-display: grid;
-grid-template-columns:
-1fr 1fr;
-gap: 18px;
-}
-
-.cdms-search-field {
-display: flex;
-flex-direction: column;
-gap: 7px;
-}
-
-.cdms-search-field.full-width {
-grid-column: 1 / -1;
-}
-
-.cdms-search-field label {
-color: var(--dark);
-font-size: 14px;
-font-weight: 700;
-}
-
-.cdms-search-field input,
-.cdms-search-field select {
-width: 100%;
-height: var(--ui-control-height);
-padding: 0 13px;
-border: 1px solid var(--ui-border);
-border-radius: var(--ui-radius);
-background-color: #ffffff;
-color: var(--dark);
-font-size: 15px;
-line-height: 1.2;
-box-sizing: border-box;
-transition:
-border-color 0.2s ease,
-box-shadow 0.2s ease;
-}
-
-.cdms-search-field input::placeholder {
-color: var(--ui-placeholder);
-opacity: 1;
-}
-
-.cdms-search-field select {
-padding-right: 42px;
-cursor: pointer;
-appearance: none;
--webkit-appearance: none;
-background-image:
-url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 20 20'%3E%3Cpath fill='none' stroke='%23990033' stroke-width='2' stroke-linecap='round' stroke-linejoin='round' d='m5 7 5 5 5-5'/%3E%3C/svg%3E");
-background-repeat: no-repeat;
-background-position: right 13px center;
-background-size: 16px;
-}
-
-.cdms-search-field input:hover,
-.cdms-search-field select:hover {
-border-color: #b7b7b7;
-}
-
-.cdms-search-field input:focus,
-.cdms-search-field select:focus {
-outline: none;
-border-color: var(--wsu-red);
-box-shadow:
-0 0 0 3px
-rgba(153, 0, 51, 0.10);
-}
-
-.cdms-search-actions {
-grid-column: 1 / -1;
-display: flex;
-gap: 12px;
-margin-top: 3px;
-}
-
-.cdms-primary-search,
-.cdms-reset-search {
-height: var(--ui-control-height);
-padding: 0 18px;
-border-radius: var(--ui-radius);
-font-size: 15px;
-font-weight: 700;
-line-height: 1;
-box-sizing: border-box;
-cursor: pointer;
-}
-
-.cdms-primary-search {
-flex: 1;
-border: none;
-background: var(--wsu-red);
-color: white;
-}
-
-.cdms-primary-search:hover {
-background: var(--wsu-red-dark);
-}
-
-.cdms-reset-search {
-min-width: 110px;
-border:
-1px solid #cccccc;
-background: white;
-color: var(--dark);
-}
-
-.cdms-reset-search:hover {
-background: #f5f5f5;
-}
-
-
-.cdms-search-links,
-.cdms-search-contacts {
-margin-top: 24px;
-padding-top: 20px;
-border-top:
-1px solid var(--border);
-}
-
-.cdms-search-links h3,
-.cdms-search-contacts h3 {
-margin: 0 0 12px;
-color: var(--dark);
-font-size: 17px;
-}
-
-.cdms-link-grid {
-display: flex;
-flex-wrap: wrap;
-gap:
-10px 18px;
-}
-
-.cdms-link-grid a {
-color: var(--wsu-red);
-font-size: 14px;
-font-weight: 700;
-text-decoration: none;
-}
-
-.cdms-link-grid a:hover {
-text-decoration: underline;
-}
-
-
-.cdms-contact-list {
-display: grid;
-gap: 10px;
-}
-
-.cdms-contact-row {
-display: flex;
-align-items: center;
-justify-content: space-between;
-gap: 16px;
-padding: 12px 0;
-border-bottom:
-1px solid #eeeeee;
-}
-
-.cdms-contact-row:last-child {
-border-bottom: none;
-}
-
-.cdms-contact-person {
-min-width: 0;
-}
-
-.cdms-contact-person strong {
-display: block;
-color: var(--dark);
-}
-
-.cdms-contact-person span {
-display: block;
-margin-top: 3px;
-color: #666666;
-font-size: 13px;
-}
-
-.cdms-contact-button {
-flex: 0 0 auto;
-display: inline-flex;
-align-items: center;
-justify-content: center;
-min-height: 38px;
-padding:
-0 14px;
-border:
-1px solid var(--wsu-red);
-border-radius: 7px;
-color: var(--wsu-red);
-font-size: 14px;
-font-weight: 700;
-text-decoration: none;
-}
-
-.cdms-contact-button:hover {
-background: #fff3f7;
-}
-
-
-/* =====================================================
-   HDR COURSE CARDS
-   ===================================================== */
-
-.course-intro {
-margin: 0 0 20px;
-color: #555555;
-line-height: 1.6;
-}
-
-.course-grid {
-display: grid;
-grid-template-columns:
-repeat(3, minmax(0, 1fr));
-gap: 18px;
-}
-
-.course-card {
-display: flex;
-flex-direction: column;
-min-height: 100%;
-}
-
-.course-card h3 {
-margin-bottom: 8px;
-}
-
-.course-code {
-margin: 0 0 14px;
-color: #666666;
-font-size: 13px;
-font-weight: 700;
-}
-
-.course-card ul {
-margin: 14px 0 18px;
-padding-left: 20px;
-color: #4f4f4f;
-line-height: 1.55;
-}
-
-.course-card li {
-margin-bottom: 7px;
-}
-
-.course-card .card-actions {
-margin-top: auto;
-padding-top: 4px;
-}
-
-.course-card .course-secondary-link {
-border: 1px solid var(--wsu-red);
-background: white;
-color: var(--wsu-red);
-}
-
-.course-card .course-secondary-link:hover {
-background: #fff3f7;
-}
-
-
-/* =====================================================
-   MOBILE
-   ===================================================== */
-
-@media (max-width: 640px) {
-
-header.banner-slider {
-min-height: 300px;
-padding:
-30px 20px;
-}
-
-.course-grid {
-grid-template-columns:
-1fr;
-}
-
-.banner-slide {
-background-position:
-center center;
-}
-
-.banner-indicators {
-left: 20px;
-bottom: 15px;
-}
-
-header.banner-slider .hub-title {
-font-size: 34px;
-}
-
-header.banner-slider .school-title {
-font-size: 21px;
-}
-
-header.banner-slider .header-content p {
-font-size: 14px;
-}
-
-.cdms-search-modal {
-padding: 12px;
-}
-
-.cdms-search-dialog {
-padding:
-26px 20px;
-border-radius: 10px;
-}
-
-.cdms-search-header h2 {
-font-size: 25px;
-}
-
-.cdms-search-form {
-grid-template-columns:
-1fr;
-}
-
-.cdms-search-field.full-width,
-.cdms-search-actions {
-grid-column:
-auto;
-}
-
-.cdms-search-actions {
-flex-direction:
-column;
-}
-
-.cdms-contact-row {
-align-items:
-flex-start;
-flex-direction:
-column;
-}
-
-.supervisor-contact {
-align-items:
-flex-start;
-flex-direction:
-column;
-}
-
-}
-
-
-@media (prefers-reduced-motion: reduce) {
-
-.banner-slide {
-transition: none;
-transform:
-none !important;
-}
-
-}
-
-</style>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1, viewport-fit=cover"
+  >
+
+  <meta
+    name="robots"
+    content="noindex, nofollow"
+  >
+
+  <meta
+    name="theme-color"
+    content="#990033"
+  >
+
+  <title>
+    CDMS HDR Hub | Western Sydney University
+  </title>
+
+  <link
+    rel="stylesheet"
+    href="style.css"
+  >
 </head>
 
 
 <body>
 
+  <a
+    class="skip-link"
+    href="#main-content"
+  >
+    Skip to main content
+  </a>
 
-<!-- =====================================================
-     ROTATING HEADER
-     ===================================================== -->
-
-<header
-class="banner-slider"
-id="bannerSlider"
->
-
-<div
-class="banner-slide banner-slide-1 active"
-aria-hidden="true"
-></div>
-
-<div
-class="banner-slide banner-slide-2"
-aria-hidden="true"
-></div>
-
-<div
-class="banner-slide banner-slide-3"
-aria-hidden="true"
-></div>
-
-
-<div class="header-content">
-
-<h1 class="hub-title">
-HDR and Supervisor Connect at CDMS
-</h1>
-
-<h2 class="school-title">
-School of Computer, Data and Mathematical Sciences
-</h2>
-
-<p>
-Western Sydney University |
-Research, HDR Supervision and
-PhD Research Profiles
-</p>
-
-</div>
-
-
-<div
-class="banner-indicators"
-aria-label="Banner images"
->
-
-<button
-class="banner-indicator active"
-type="button"
-data-slide="0"
-aria-label="Show banner style 1"
-></button>
-
-<button
-class="banner-indicator"
-type="button"
-data-slide="1"
-aria-label="Show banner style 2"
-></button>
-
-<button
-class="banner-indicator"
-type="button"
-data-slide="2"
-aria-label="Show banner style 3"
-></button>
-
-</div>
-
-</header>
-
-
-<!-- =====================================================
-     NAVIGATION
-     ===================================================== -->
-
-<nav>
-
-<a
-href="https://www.westernsydney.edu.au/schools/socdms"
-target="_blank"
-rel="noopener noreferrer"
->
-CDMS Home
-</a>
-
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/research"
-target="_blank"
-rel="noopener noreferrer"
->
-Research
-</a>
-
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research"
-target="_blank"
-rel="noopener noreferrer"
->
-Higher Degree Research
-</a>
-
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research/finding-a-supervisor"
-target="_blank"
-rel="noopener noreferrer"
->
-Find a Supervisor
-</a>
-
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/our-people"
-target="_blank"
-rel="noopener noreferrer"
->
-Our People
-</a>
-
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/contact-us"
-target="_blank"
-rel="noopener noreferrer"
->
-Contact
-</a>
-
-</nav>
-
-
-<div class="layout">
-
-
-<!-- =====================================================
-     LEFT SIDEBAR
-     ===================================================== -->
-
-<aside>
-
-
-<div class="supervisor-finder">
-
-<button
-type="button"
-class="sidebar-shortcut"
-id="focusSupervisorBtn"
-aria-controls="supervisorSelect"
->
-
-<svg
-viewBox="0 0 24 24"
-aria-hidden="true"
->
-<circle cx="10" cy="8" r="3.2"></circle>
-<path d="M4.5 18.5c.7-3.1 2.6-4.8 5.5-4.8 2 0 3.5.8 4.5 2.2"></path>
-<circle cx="17.5" cy="16.5" r="3"></circle>
-<path d="m19.7 18.7 2.1 2.1"></path>
-</svg>
-
-<span>
-Find a Supervisor
-</span>
-
-</button>
-
-
-<p>
-Select a supervisor to view their
-research interests, projects,
-supervision availability and contact details.
-</p>
-
-
-<select
-id="supervisorSelect"
-class="supervisor-select"
-onchange="openSupervisorProfile(this.value)"
-aria-label="Select a supervisor"
->
-
-<option value="">
-Select a Supervisor
-</option>
-
-<option value="kenan">
-Associate Professor Kenan M. Matawie
-</option>
-
-<option value="rodrigo">
-Rodrigo Neves Calheiros
-</option>
-
-<option value="bahman">
-Bahman Javadi
-</option>
-
-<option value="james">
-James East
-</option>
-
-<option value="mengfan">
-Mengfan Lyu
-</option>
-
-<option value="junda">
-Junda Lu
-</option>
 
-<option value="zhigang">
-Zhigang Lu
-</option>
+  <!-- =====================================================
+       HEADER
+       ===================================================== -->
 
-<option value="rhys">
-Rhys Tague
-</option>
+  <header class="site-header">
 
-<option value="anupama">
-Anupama Ginige
-</option>
+    <div class="header-inner">
 
-<option value="weisheng">
-Weisheng Si
-</option>
+      <a
+        class="brand"
+        href="https://www.westernsydney.edu.au/schools/socdms"
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Western Sydney University CDMS"
+      >
 
-<option value="jolin">
-Zhonglin (Jolin) Qu
-</option>
-
-<option value="farnaz">
-Farnaz Farid
-</option>
+        <span
+          class="brand-mark"
+          aria-hidden="true"
+        >
+          W
+        </span>
+
+        <span class="brand-copy">
+
+          <strong>
+            Western Sydney University
+          </strong>
 
-<option value="rosalind">
-Rosalind Wang
-</option>
+          <span>
+            School of Computer, Data and Mathematical Sciences
+          </span>
 
-<option value="quang">
-Quang Vinh Nguyen
-</option>
+        </span>
 
-<option value="nabil">
-Nabil Giweli
-</option>
+      </a>
 
-<option value="jim">
-Jim Basilakis
-</option>
-
-<option value="tomas">
-Tomas Trescak
-</option>
-
-<option value="nicholas">
-Nicholas Sheppard
-</option>
 
-<option value="ana">
-Ana Hol
-</option>
+      <!-- Only the three top navigation items requested -->
 
-<option value="dongmo">
-Dongmo Zhang
-</option>
+      <nav
+        class="top-nav"
+        aria-label="Primary navigation"
+      >
 
-<option value="omar">
-Omar Mubin
-</option>
+        <a
+          href="https://www.westernsydney.edu.au/schools/socdms"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          CDMS Home
+        </a>
 
-<option value="vernon">
-Vernon Asuncion
-</option>
+        <a
+          href="https://www.westernsydney.edu.au/schools/socdms/research"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Research
+        </a>
 
-<option value="thanhtung">
-Thanh Tung Vu
-</option>
+        <a
+          class="nav-emphasis"
+          href="https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Higher Degree Research
+        </a>
 
-<option value="azadeh">
-Azadeh Noori Hoshyar
-</option>
+      </nav>
 
-<option value="laurence">
-Laurence Park
-</option>
+    </div>
 
-<option value="farhad">
-Farhad Ahamed
-</option>
+  </header>
 
-<option value="liwan">
-Liwan Liyanage
-</option>
 
-<option value="evan">
-Evan Crawford
-</option>
+  <!-- =====================================================
+       HERO
+       ===================================================== -->
 
-<option value="jinglei">
-Jinglei Lv
-</option>
+  <section
+    class="hero"
+    aria-labelledby="page-title"
+  >
 
-</select>
+    <div class="hero-overlay"></div>
 
-</div>
+    <div class="hero-content">
 
+      <p class="eyebrow">
+        School of Computer, Data and Mathematical Sciences
+      </p>
 
-<!-- SEARCH CDMS -->
+      <h1 id="page-title">
+        CDMS HDR Hub
+      </h1>
 
-<div class="sidebar-section">
+      <p class="hero-definition">
+        <strong>
+          Higher Degree Research (HDR)
+        </strong>
+        means a research master’s or PhD.
+      </p>
 
-<h2>
-Search CDMS
-</h2>
+      <p class="hero-intro">
+        Explore research pathways, find potential supervisors
+        and understand the steps towards a research degree at CDMS.
+      </p>
 
-<p>
-Search for supervisors,
-research topics,
-HDR projects,
-research degrees
-or academic profiles.
-</p>
+      <div class="hero-actions">
 
-<button
-class="search-button"
-id="openCdmsSearchBtn"
-type="button"
->
-Search CDMS
-</button>
+        <a
+          class="button button-primary"
+          href="#pathways"
+        >
+          Explore research pathways
+        </a>
 
+        <a
+          class="button button-ghost"
+          href="#find-supervisor"
+        >
+          Find a supervisor
+        </a>
 
-<!-- SEPARATOR + PHD RESEARCHER PROFILES -->
+      </div>
 
-<div class="sidebar-shortcut-separator">
+    </div>
 
-<a
-class="sidebar-shortcut"
-href="#phd-researcher-profiles"
->
+  </section>
 
-<svg
-viewBox="0 0 24 24"
-aria-hidden="true"
->
-<circle cx="10" cy="8" r="3.2"></circle>
-<path d="M4.5 18.5c.7-3.1 2.6-4.8 5.5-4.8 2 0 3.5.8 4.5 2.2"></path>
-<circle cx="17.5" cy="16.5" r="3"></circle>
-<path d="m19.7 18.7 2.1 2.1"></path>
-</svg>
 
-<span>
-PhD Researcher Profiles
-</span>
+  <!-- =====================================================
+       MAIN PAGE
+       ===================================================== -->
 
-</a>
+  <div
+    class="page-shell"
+    id="main-content"
+  >
 
-</div>
 
-</div>
+    <!-- ===================================================
+         SUPERVISOR FINDER
 
+         Desktop:
+         Sticky left panel.
 
-<!-- QUICK LINKS -->
+         Mobile:
+         Moves below Research Pathways automatically.
+         =================================================== -->
 
-<div class="sidebar-section">
+    <aside
+      class="finder-panel glass-card reveal"
+      id="find-supervisor"
+      aria-labelledby="finder-title"
+    >
 
-<h2>
-Quick Links
-</h2>
+      <div class="finder-heading">
 
-<p>
+        <span
+          class="section-icon"
+          aria-hidden="true"
+        >
+          ⌕
+        </span>
 
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research/finding-a-supervisor"
-target="_blank"
-rel="noopener noreferrer"
->
-Supervisor List
-</a>
+        <div>
 
-</p>
+          <p class="eyebrow eyebrow-dark">
+            Supervisor discovery
+          </p>
 
-<p>
+          <h2 id="finder-title">
+            Find a Supervisor
+          </h2>
 
-<a
-href="https://www.westernsydney.edu.au/future/study/how-to-apply/higher-degree-research-candidates/find-a-supervisor"
-target="_blank"
-rel="noopener noreferrer"
->
-Available Research Projects
-</a>
+        </div>
 
-</p>
+      </div>
 
-<p>
 
-<a
-href="https://researchers.westernsydney.edu.au/en/organisations/school-of-computer-data-mathematical-sciences-2/"
-target="_blank"
-rel="noopener noreferrer"
->
-Researcher Profiles
-</a>
+      <p class="finder-intro">
+        Explore CDMS supervisors by name, broad research area
+        or research course.
+      </p>
 
-</p>
 
+      <!-- SELECT SUPERVISOR -->
 
-<div class="quick-subtitle">
-Research and Publications
-</div>
+      <div class="field-group">
 
+        <label for="supervisorSelect">
+          Select a Supervisor
+        </label>
 
-<div class="publication-year-links">
+        <select id="supervisorSelect">
 
-<a
-href="https://researchers.westernsydney.edu.au/en/organisations/school-of-computer-data-mathematical-sciences-2/publications/?publicationYear=2026"
-target="_blank"
-rel="noopener noreferrer"
->
-2026
-</a>
+          <option value="">
+            Select a Supervisor
+          </option>
 
-<a
-href="https://researchers.westernsydney.edu.au/en/organisations/school-of-computer-data-mathematical-sciences-2/publications/?publicationYear=2025"
-target="_blank"
-rel="noopener noreferrer"
->
-2025
-</a>
+        </select>
 
-<a
-href="https://researchers.westernsydney.edu.au/en/organisations/school-of-computer-data-mathematical-sciences-2/publications/?publicationYear=2024"
-target="_blank"
-rel="noopener noreferrer"
->
-2024
-</a>
+      </div>
 
-</div>
 
-</div>
+      <!-- AREA FILTER -->
 
-</aside>
+      <div class="field-group">
 
+        <label for="areaFilter">
+          Browse by Research Area
+        </label>
 
-<!-- =====================================================
-     MAIN CONTENT
-     ===================================================== -->
+        <select id="areaFilter">
 
-<main>
+          <option value="">
+            Any research area
+          </option>
 
+          <option value="Artificial Intelligence">
+            Artificial Intelligence
+          </option>
 
-<section class="hero">
+          <option value="Data Science & Analytics">
+            Data Science &amp; Analytics
+          </option>
 
-<h2>
-CDMS Research Hub
-</h2>
+          <option value="Statistics & Mathematical Sciences">
+            Statistics &amp; Mathematical Sciences
+          </option>
 
-<p>
-This page provides a simple research-facing
-gateway for the School of Computer, Data and
-Mathematical Sciences at Western Sydney University.
+          <option value="Computing Systems">
+            Computing Systems
+          </option>
 
-It brings together supervisor discovery,
-ongoing research areas, HDR information
-and PhD researcher profiles.
-</p>
+          <option value="Cybersecurity & Privacy">
+            Cybersecurity &amp; Privacy
+          </option>
 
-</section>
+          <option value="Digital Health">
+            Digital Health
+          </option>
 
+          <option value="Information Systems & ICT">
+            Information Systems &amp; ICT
+          </option>
 
-<!-- =====================================================
-     HDR COURSES
-     ===================================================== -->
+        </select>
 
-<section class="hdr-courses">
+      </div>
 
-<h2>
-Higher Degree Research Courses and Pathways
-</h2>
 
-<p class="course-intro">
-Explore research-focused postgraduate pathways combining advanced study,
-research training and supervised research, with opportunities to progress
-towards doctoral research.
-</p>
+      <!-- COURSE FILTER -->
 
+      <div class="field-group">
 
-<div class="course-grid">
+        <label for="courseFilter">
+          Browse by Course
+        </label>
 
+        <select id="courseFilter">
 
-<!-- MICTRES -->
+          <option value="">
+            Any research course
+          </option>
 
-<div class="card course-card">
+          <option value="MICTres">
+            Master of Information and Communications Technology (Research)
+          </option>
 
-<span class="tag">
-ICT Research
-</span>
+          <option value="MAIres">
+            Master of Artificial Intelligence (Research)
+          </option>
 
-<h3>
-Master of Information and Communications Technology (Research)
-</h3>
+          <option value="MPhil">
+            Master of Philosophy
+          </option>
 
-<p class="course-code">
-MICTres
-</p>
+          <option value="MRes">
+            Master of Research
+          </option>
 
-<p>
-Advanced ICT coursework followed by supervised research training,
-designed to build research capability in the ICT discipline.
-</p>
+          <option value="PhD">
+            Doctor of Philosophy (PhD)
+          </option>
 
-<ul>
+        </select>
 
-<li>
-Two and a half years full-time.
-</li>
+      </div>
 
-<li>
-Combines advanced ICT study with supervised research training.
-</li>
 
-<li>
-Supports research projects within the University or with external organisations.
-</li>
+      <div class="filter-status-row">
 
-<li>
-Useful pathway towards Higher Degree Research and PhD study.
-</li>
+        <span
+          id="filterStatus"
+          aria-live="polite"
+        >
+          Showing all supervisors
+        </span>
 
-<li>
-Relevant to computing, systems, data, cloud, networks and related ICT research.
-</li>
+        <button
+          class="text-button"
+          id="clearFiltersBtn"
+          type="button"
+        >
+          Clear filters
+        </button>
 
-</ul>
+      </div>
 
-<div class="card-actions">
 
-<a
-href="https://www.westernsydney.edu.au/future/study/courses/research/master-of-information-and-communications-technology-research"
-target="_blank"
-rel="noopener noreferrer"
->
-Course Details
-</a>
+      <!-- GENERIC ADMIN CONTACT -->
 
-<a
-class="course-secondary-link"
-href="#supervisorSelect"
-onclick="goToSupervisorSelector(event)"
->
-Find a Supervisor
-</a>
+      <div class="finder-admin-card">
 
-</div>
+        <div
+          class="admin-icon"
+          aria-hidden="true"
+        >
+          ✉
+        </div>
 
-</div>
+        <div>
 
+          <strong>
+            HDR Admin Contact
+          </strong>
 
-<!-- MAIRES -->
+          <p>
+            General questions about research applications,
+            administration and candidature.
+          </p>
 
-<div class="card course-card">
+          <span class="contact-coming-soon">
+            Contact details coming soon
+          </span>
 
-<span class="tag">
-AI Research
-</span>
+        </div>
 
-<h3>
-Master of Artificial Intelligence (Research)
-</h3>
+      </div>
 
-<p class="course-code">
-MAIres
-</p>
 
-<p>
-Advanced Artificial Intelligence study followed by supervised AI research,
-building both technical foundations and discipline-specific research skills.
-</p>
+      <!-- SEARCH CDMS MOVED LOWER -->
 
-<ul>
+      <div class="sidebar-search-block">
 
-<li>
-Two and a half years full-time, with part-time study also available where applicable.
-</li>
+        <p class="eyebrow eyebrow-dark">
+          Explore more
+        </p>
 
-<li>
-Includes advanced AI, machine learning, natural language processing and AI ethics.
-</li>
+        <h3>
+          Search CDMS
+        </h3>
 
-<li>
-Includes a full-time-equivalent year of supervised AI research training.
-</li>
+        <p>
+          Search people, research topics, research degrees
+          and CDMS research pages.
+        </p>
 
-<li>
-Research may be undertaken within the University or with external industry partners.
-</li>
+        <button
+          class="button button-secondary button-full"
+          id="openCdmsSearchBtn"
+          type="button"
+        >
+          Search CDMS
+        </button>
 
-<li>
-Provides preparation for PhD research and AI-focused research careers.
-</li>
+      </div>
 
-</ul>
+    </aside>
 
-<div class="card-actions">
 
-<a
-href="https://www.westernsydney.edu.au/future/study/courses/research/master-of-artificial-intelligence-research"
-target="_blank"
-rel="noopener noreferrer"
->
-Course Details
-</a>
+    <!-- ===================================================
+         WHY RESEARCH HERE
+         =================================================== -->
 
-<a
-class="course-secondary-link"
-href="#supervisorSelect"
-onclick="goToSupervisorSelector(event)"
->
-Find a Supervisor
-</a>
+    <section
+      class="why-section content-section reveal"
+      id="why-research-here"
+      aria-labelledby="why-title"
+    >
 
-</div>
+      <div class="section-heading">
 
-</div>
+        <div>
 
+          <p class="eyebrow eyebrow-dark">
+            Research at CDMS
+          </p>
 
-<!-- MRES -->
+          <h2 id="why-title">
+            Why research here?
+          </h2>
 
-<div class="card course-card">
+        </div>
 
-<span class="tag">
-Research Masters
-</span>
+        <p>
+          Join a research community working across computing,
+          data and mathematical sciences, with opportunities
+          to address real-world problems and build advanced
+          research capability.
+        </p>
 
-<h3>
-Master of Research
-</h3>
+      </div>
 
-<p class="course-code">
-MRes
-</p>
 
-<p>
-A broad research-training pathway combining structured research preparation
-with an independently supervised Higher Degree Research project.
-</p>
+      <div class="why-grid">
 
-<ul>
 
-<li>
-Stage 1 develops research methods, disciplinary depth and research communication.
-</li>
+        <article class="visual-card">
 
-<li>
-Stage 2 centres on a supervised Higher Degree Research project.
-</li>
+          <img
+            src="images/cdms-hdr-hub/02_why_research_world_class_expertise.jpg"
+            alt=""
+            loading="lazy"
+          >
 
-<li>
-Includes a substantial thesis or equivalent research output.
-</li>
+          <div class="visual-card-content">
 
-<li>
-Supports research across a broad range of CDMS-related disciplines.
-</li>
+            <span
+              class="mini-icon"
+              aria-hidden="true"
+            >
+              ✦
+            </span>
 
-<li>
-Designed as strong preparation for PhD study and research careers.
-</li>
+            <h3>
+              World-class expertise
+            </h3>
 
-</ul>
+            <p>
+              Work with researchers across computing,
+              data, mathematics and related disciplines.
+            </p>
 
-<div class="card-actions">
+          </div>
 
-<a
-href="https://www.westernsydney.edu.au/future/study/courses/research/master-of-research"
-target="_blank"
-rel="noopener noreferrer"
->
-Course Details
-</a>
+        </article>
 
-<a
-class="course-secondary-link"
-href="#supervisorSelect"
-onclick="goToSupervisorSelector(event)"
->
-Find a Supervisor
-</a>
 
-</div>
+        <article class="visual-card">
 
-</div>
+          <img
+            src="images/cdms-hdr-hub/03_why_research_real_world_impact.jpg"
+            alt=""
+            loading="lazy"
+          >
 
-</div>
+          <div class="visual-card-content">
 
-</section>
+            <span
+              class="mini-icon"
+              aria-hidden="true"
+            >
+              ↗
+            </span>
 
+            <h3>
+              Real-world impact
+            </h3>
 
-<br>
+            <p>
+              Develop research with relevance to industry,
+              health, technology and society.
+            </p>
 
+          </div>
 
-<!-- =====================================================
-     RESEARCH PROJECT AREAS
-     ===================================================== -->
+        </article>
 
-<section>
 
-<h2>
-Undergoing Research Project Areas
-</h2>
+        <article class="visual-card">
 
-<div class="grid">
+          <img
+            src="images/cdms-hdr-hub/04_why_research_supportive_community.jpg"
+            alt=""
+            loading="lazy"
+          >
 
+          <div class="visual-card-content">
 
-<div class="card">
+            <span
+              class="mini-icon"
+              aria-hidden="true"
+            >
+              ◎
+            </span>
 
-<span class="tag">
-Digital Health
-</span>
+            <h3>
+              A supportive research community
+            </h3>
 
-<h3>
-Longitudinal Health Data Analytics
-</h3>
+            <p>
+              Build your research skills within
+              a collaborative academic environment.
+            </p>
 
-<p>
-Research using repeated patient measures,
-digital health platforms
-and statistical modelling.
-</p>
+          </div>
 
-<div class="card-actions">
+        </article>
 
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/research"
-target="_blank"
-rel="noopener noreferrer"
->
-View Research
-</a>
 
-</div>
+      </div>
 
-</div>
+    </section>
 
 
-<div class="card">
+    <!-- ===================================================
+         RESEARCH PATHWAYS
+         =================================================== -->
 
-<span class="tag">
-AI
-</span>
+    <section
+      class="pathways-section content-section reveal"
+      id="pathways"
+      aria-labelledby="pathways-title"
+    >
 
-<h3>
-Artificial Intelligence and Machine Learning
-</h3>
+      <div class="section-heading">
 
-<p>
-Research in intelligent systems,
-machine learning,
-explainable AI
-and applied computing.
-</p>
+        <div>
 
-<div class="card-actions">
+          <p class="eyebrow eyebrow-dark">
+            Choose your pathway
+          </p>
 
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/research/intelligent-decision-making"
-target="_blank"
-rel="noopener noreferrer"
->
-View Research
-</a>
+          <h2 id="pathways-title">
+            Research Pathways
+          </h2>
 
-</div>
+        </div>
 
-</div>
+        <p>
+          Compare the key research pathways at a glance.
+          Detailed course information is one tap away.
+        </p>
 
+      </div>
 
-<div class="card">
 
-<span class="tag">
-Statistics
-</span>
+      <div class="pathway-grid">
 
-<h3>
-Mathematics and Statistical Modelling
-</h3>
 
-<p>
-Research in statistical methods,
-computational modelling,
-uncertainty
-and applied mathematics.
-</p>
+        <!-- MICTRES -->
 
-<div class="card-actions">
+        <article class="pathway-card">
 
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/research/foundations-algorithms-and-discovery"
-target="_blank"
-rel="noopener noreferrer"
->
-View Research
-</a>
+          <img
+            src="images/cdms-hdr-hub/05_pathway_mictres_banner.jpg"
+            alt=""
+            loading="lazy"
+          >
 
-</div>
+          <div class="pathway-body">
 
-</div>
+            <span class="course-shortname">
+              Short name: MICTres
+            </span>
 
-</div>
+            <h3>
+              Master of Information and Communications Technology (Research)
+            </h3>
 
-</section>
+            <div class="course-facts">
 
+              <div>
+                <span>
+                  Duration
+                </span>
 
-<br>
+                <strong>
+                  2.5 years full-time
+                </strong>
+              </div>
 
+              <div>
+                <span>
+                  Mode
+                </span>
 
-<!-- =====================================================
-     PHD RESEARCHER PROFILES
-     ===================================================== -->
+                <strong>
+                  Research-focused
+                </strong>
+              </div>
 
-<section id="phd-researcher-profiles">
+            </div>
 
-<h2>
-PhD Researcher Profiles
-</h2>
+            <button
+              class="button button-primary button-full course-more"
+              type="button"
+              data-course="mictres"
+            >
+              Learn more
+            </button>
 
+          </div>
 
-<div class="grid">
+        </article>
 
 
-<!-- KUNAL -->
+        <!-- MAIRES -->
 
-<div class="card">
+        <article class="pathway-card">
 
-<div class="researcher-header">
+          <img
+            src="images/cdms-hdr-hub/06_pathway_maires_banner.jpg"
+            alt=""
+            loading="lazy"
+          >
 
-<img
-src="images/profile1.jpg"
-alt="Kunal Rehani"
-class="researcher-image"
->
+          <div class="pathway-body">
 
-<div>
+            <span class="course-shortname">
+              Short name: MAIres
+            </span>
 
-<span class="tag">
-PhD Researcher
-</span>
+            <h3>
+              Master of Artificial Intelligence (Research)
+            </h3>
 
-<h3>
-Kunal Rehani
-</h3>
+            <div class="course-facts">
 
-</div>
+              <div>
+                <span>
+                  Duration
+                </span>
 
-</div>
+                <strong>
+                  2.5 years full-time
+                </strong>
+              </div>
 
-<p>
-Research focus:
-longitudinal health data,
-digital health interventions,
-mixed-effects modelling
-and healthcare analytics.
-</p>
+              <div>
+                <span>
+                  Mode
+                </span>
 
-<div class="card-actions">
+                <strong>
+                  Research-focused
+                </strong>
+              </div>
 
-<a
-href="https://kunalrehani.com"
-target="_blank"
-rel="noopener noreferrer"
->
-View Profile
-</a>
+            </div>
 
-<a
-href="https://researchers.westernsydney.edu.au/en/publications/a-reproducible-analytics-workflow-for-longitudinal-healthcare-dig/"
-target="_blank"
-rel="noopener noreferrer"
->
-Research
-</a>
+            <button
+              class="button button-primary button-full course-more"
+              type="button"
+              data-course="maires"
+            >
+              Learn more
+            </button>
 
-</div>
+          </div>
 
-</div>
+        </article>
 
 
-<!-- PROFILE 2 -->
+        <!-- MRES -->
 
-<div class="card">
+        <article class="pathway-card">
 
-<div class="researcher-header">
+          <img
+            src="images/cdms-hdr-hub/07_pathway_mres_banner.jpg"
+            alt=""
+            loading="lazy"
+          >
 
-<img
-src="images/profile2.jpg"
-alt="PhD researcher profile"
-class="researcher-image"
->
+          <div class="pathway-body">
 
-<div>
+            <span class="course-shortname">
+              Short name: MRes
+            </span>
 
-<span class="tag">
-Add Profile
-</span>
+            <h3>
+              Master of Research
+            </h3>
 
-<h3>
-PhD Researcher Name
-</h3>
+            <div class="course-facts">
 
-</div>
+              <div>
+                <span>
+                  Duration
+                </span>
 
-</div>
+                <strong>
+                  See official course page
+                </strong>
+              </div>
 
-<p>
-Add research area,
-school affiliation,
-supervisor and publication
-or profile link here.
-</p>
+              <div>
+                <span>
+                  Mode
+                </span>
 
-<a
-href="https://researchers.westernsydney.edu.au/"
-target="_blank"
-rel="noopener noreferrer"
->
-Profile Link
-</a>
+                <strong>
+                  Research training + project
+                </strong>
+              </div>
 
-</div>
+            </div>
 
+            <button
+              class="button button-primary button-full course-more"
+              type="button"
+              data-course="mres"
+            >
+              Learn more
+            </button>
 
-<!-- PROFILE 3 -->
+          </div>
 
-<div class="card">
+        </article>
 
-<div class="researcher-header">
 
-<img
-src="images/profile3.jpg"
-alt="PhD researcher profile"
-class="researcher-image"
->
+      </div>
 
-<div>
+    </section>
 
-<span class="tag">
-Add Profile
-</span>
 
-<h3>
-PhD Researcher Name
-</h3>
+    <!-- ===================================================
+         HOW TO APPLY
+         =================================================== -->
 
-</div>
+    <section
+      class="apply-section content-section reveal"
+      id="how-to-apply"
+      aria-labelledby="apply-title"
+    >
 
-</div>
+      <div class="section-heading">
 
-<p>
-Add research area,
-project title,
-keywords and contact
-or profile link here.
-</p>
+        <div>
 
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/our-people"
-target="_blank"
-rel="noopener noreferrer"
->
-Profile Link
-</a>
+          <p class="eyebrow eyebrow-dark">
+            Application pathway
+          </p>
 
-</div>
+          <h2 id="apply-title">
+            How do I apply, and when?
+          </h2>
 
-</div>
+        </div>
 
-</section>
+        <p>
+          A simple four-step guide. Always confirm the current
+          course requirements, intake periods and deadlines on
+          official Western Sydney University pages.
+        </p>
 
-</main>
+      </div>
 
-</div>
 
+      <ol class="timeline">
 
-<!-- =====================================================
-     SUPERVISOR PROFILE POPUP
-     ===================================================== -->
 
-<div
-id="supervisorModal"
-class="supervisor-modal"
-role="dialog"
-aria-modal="true"
-aria-labelledby="supervisorName"
->
+        <li>
 
-<div class="supervisor-modal-content">
+          <span class="timeline-number">
+            1
+          </span>
 
-<span
-class="close-supervisor"
-onclick="closeSupervisorProfile()"
-title="Close"
-aria-label="Close supervisor profile"
->
-&times;
-</span>
+          <div>
 
+            <h3>
+              Contact a supervisor
+            </h3>
 
-<div class="supervisor-profile-header">
+            <p>
+              Identify a potential supervisor and discuss your
+              research interests, fit and supervision availability.
+            </p>
 
-<img
-id="supervisorPhoto"
-src=""
-alt="Supervisor profile"
-class="supervisor-photo"
->
+          </div>
 
-<div>
+        </li>
 
-<h2 id="supervisorName">
-</h2>
 
-<p id="supervisorTitle">
-Research Supervisor
-</p>
+        <li>
 
-</div>
+          <span class="timeline-number">
+            2
+          </span>
 
-</div>
+          <div>
 
+            <h3>
+              Prepare a research proposal
+            </h3>
 
-<div class="supervisor-body">
+            <p>
+              Develop a clear research idea or proposal with
+              guidance appropriate to your chosen pathway.
+            </p>
 
-<div
-id="demoNotice"
-class="demo-notice"
-style="display:none;"
->
-Demonstration profile only.
-This information is placeholder content
-and does not represent a real CDMS supervisor.
-</div>
+          </div>
 
+        </li>
 
-<h3>
-Available for Supervision
-</h3>
 
-<div
-id="supervisionAvailability"
-class="supervision-badges"
->
-</div>
+        <li>
 
+          <span class="timeline-number">
+            3
+          </span>
 
-<h3>
-Disciplines / Research Themes
-</h3>
+          <div>
 
-<p id="supervisorThemes">
-</p>
+            <h3>
+              Submit your application
+            </h3>
 
+            <p>
+              Complete the University's research-degree
+              application process and provide the required
+              supporting documents.
+            </p>
 
-<h3>
-Research Interests and Expertise
-</h3>
+          </div>
 
-<p id="supervisorInterests">
-</p>
+        </li>
 
 
-<h3>
-Current Research / Projects
-</h3>
+        <li>
 
-<ol id="supervisorProjects">
-</ol>
+          <span class="timeline-number">
+            4
+          </span>
 
+          <div>
 
-<h3>
-Contact
-</h3>
+            <h3>
+              Check intake dates and deadlines
+            </h3>
 
-<div
-id="supervisorContact"
-class="supervisor-contact"
->
-</div>
+            <p>
+              Confirm the current intake periods, application
+              deadlines and commencement information for your course.
+            </p>
 
+          </div>
 
-<h3>
-Profile Links
-</h3>
+        </li>
 
-<div
-id="supervisorLinks"
-class="supervisor-links"
->
-</div>
 
-</div>
+      </ol>
 
-</div>
 
-</div>
+      <div class="section-actions">
 
+        <a
+          class="button button-secondary"
+          href="https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          Official HDR information
+        </a>
 
-<!-- =====================================================
-     SEARCH CDMS POPUP
-     ===================================================== -->
+      </div>
 
-<div
-id="cdmsSearchModal"
-class="cdms-search-modal"
-aria-hidden="true"
->
+    </section>
 
-<div
-id="cdmsSearchBackdrop"
-class="cdms-search-backdrop"
->
-</div>
 
+    <!-- ===================================================
+         RESEARCH AREAS
+         =================================================== -->
 
-<div
-class="cdms-search-dialog"
-role="dialog"
-aria-modal="true"
-aria-labelledby="cdmsSearchTitle"
->
+    <section
+      class="areas-section content-section reveal"
+      id="research-areas"
+      aria-labelledby="areas-title"
+    >
 
+      <div class="section-heading">
 
-<button
-type="button"
-class="cdms-search-close"
-id="closeCdmsSearchBtn"
-aria-label="Close Search CDMS"
->
-&times;
-</button>
+        <div>
 
+          <p class="eyebrow eyebrow-dark">
+            Explore strengths
+          </p>
 
-<div class="cdms-search-header">
+          <h2 id="areas-title">
+            Research Areas
+          </h2>
 
-<h2 id="cdmsSearchTitle">
-Search CDMS
-</h2>
+        </div>
 
-<p>
-Search research pages,
-researcher profiles,
-supervisors and
-Higher Degree Research programs.
-</p>
+        <p>
+          Broad research categories help visitors navigate
+          towards potential supervisors and research opportunities.
+        </p>
 
-</div>
+      </div>
 
 
-<!-- SEARCH FORM -->
+      <div class="area-grid">
 
-<div class="cdms-search-form">
 
+        <button
+          class="area-chip"
+          type="button"
+          data-area-jump="Artificial Intelligence"
+        >
+          <span>AI</span>
+          Artificial Intelligence
+        </button>
 
-<div class="cdms-search-field full-width">
 
-<label for="cdmsKeyword">
-Keyword
-</label>
+        <button
+          class="area-chip"
+          type="button"
+          data-area-jump="Data Science & Analytics"
+        >
+          <span>01</span>
+          Data Science &amp; Analytics
+        </button>
 
-<input
-id="cdmsKeyword"
-type="text"
-placeholder="Example: health data, AI, statistics"
-autocomplete="off"
->
 
-</div>
+        <button
+          class="area-chip"
+          type="button"
+          data-area-jump="Statistics & Mathematical Sciences"
+        >
+          <span>Σ</span>
+          Statistics &amp; Mathematical Sciences
+        </button>
 
 
-<div class="cdms-search-field">
+        <button
+          class="area-chip"
+          type="button"
+          data-area-jump="Computing Systems"
+        >
+          <span>&lt;/&gt;</span>
+          Computing Systems
+        </button>
 
-<label for="cdmsName">
-Search by Name
-</label>
 
-<input
-id="cdmsName"
-type="text"
-placeholder="Example: Kenan Matawie"
-autocomplete="off"
->
+        <button
+          class="area-chip"
+          type="button"
+          data-area-jump="Cybersecurity & Privacy"
+        >
+          <span>◎</span>
+          Cybersecurity &amp; Privacy
+        </button>
 
-</div>
 
+        <button
+          class="area-chip"
+          type="button"
+          data-area-jump="Digital Health"
+        >
+          <span>+</span>
+          Digital Health
+        </button>
 
-<div class="cdms-search-field">
 
-<label for="cdmsDegree">
-Search by Research Degree
-</label>
+      </div>
 
-<select id="cdmsDegree">
+    </section>
 
-<option value="">
-Any research degree
-</option>
 
-<option value="mres">
-Master of Research (MRes)
-</option>
+    <!-- ===================================================
+         PHD RESEARCHERS
+         Kunal-specific content removed
+         =================================================== -->
 
-<option value="mphil">
-Master of Philosophy (MPhil)
-</option>
+    <section
+      class="profiles-section content-section reveal"
+      id="phd-researcher-profiles"
+      aria-labelledby="profiles-title"
+    >
 
-<option value="mict">
-Master of Information and Communications Technology (Research) (MICTres)
-</option>
+      <div class="section-heading">
 
-<option value="mai">
-Master of Artificial Intelligence (Research) (MAIres)
-</option>
+        <div>
 
-<option value="phd">
-Doctor of Philosophy (PhD)
-</option>
+          <p class="eyebrow eyebrow-dark">
+            Research community
+          </p>
 
-</select>
+          <h2 id="profiles-title">
+            PhD Researcher Profiles
+          </h2>
 
-</div>
+        </div>
 
+        <p>
+          Placeholder cards are shown for the prototype.
+          Approved researcher profiles can be added later.
+        </p>
 
-<div class="cdms-search-field full-width">
+      </div>
 
-<label for="cdmsArea">
-Search by Area / Subject
-</label>
 
-<select id="cdmsArea">
+      <div class="profiles-grid">
 
-<option value="">
-Any research area
-</option>
 
+        <article class="researcher-card">
 
-<optgroup label="CDMS Research Areas">
+          <img
+            src="images/cdms-hdr-hub/09_phd_researcher_placeholder_01.jpg"
+            alt="Placeholder PhD researcher profile"
+            loading="lazy"
+          >
 
-<option value="Computer Science">
-Computer Science
-</option>
+          <div>
 
-<option value="Information Systems">
-Information Systems
-</option>
+            <span class="profile-label">
+              PhD Researcher
+            </span>
 
-<option value="Data Science">
-Data Science
-</option>
+            <h3>
+              Researcher profile
+            </h3>
 
-<option value="Statistics">
-Statistics
-</option>
+            <p>
+              Research area, project summary and profile link
+              will be added here.
+            </p>
 
-<option value="Mathematics Statistics">
-Mathematics &amp; Statistics
-</option>
+            <span class="text-link">
+              Profile coming soon
+            </span>
 
-<option value="Health Informatics">
-Health Informatics
-</option>
+          </div>
 
-<option value="Artificial Intelligence">
-Artificial Intelligence
-</option>
+        </article>
 
-<option value="Machine Learning">
-Machine Learning
-</option>
 
-<option value="Distributed Systems">
-Distributed Systems
-</option>
+        <article class="researcher-card">
 
-<option value="Cyber Security">
-Cyber Security
-</option>
+          <img
+            src="images/cdms-hdr-hub/10_phd_researcher_placeholder_02.jpg"
+            alt="Placeholder PhD researcher profile"
+            loading="lazy"
+          >
 
-</optgroup>
+          <div>
 
+            <span class="profile-label">
+              PhD Researcher
+            </span>
 
-<optgroup label="CDMS Research Themes">
+            <h3>
+              Researcher profile
+            </h3>
 
-<option value="theme-sustainability">
-Computing for Sustainability and Equality
-</option>
+            <p>
+              Research area, project summary and profile link
+              will be added here.
+            </p>
 
-<option value="theme-foundations">
-Foundations, Algorithms and Discovery
-</option>
+            <span class="text-link">
+              Profile coming soon
+            </span>
 
-<option value="theme-intelligent">
-Intelligent Decision Making
-</option>
+          </div>
 
-</optgroup>
+        </article>
 
-</select>
 
-</div>
+        <article class="researcher-card">
 
+          <img
+            src="images/cdms-hdr-hub/11_phd_researcher_placeholder_03.jpg"
+            alt="Placeholder PhD researcher profile"
+            loading="lazy"
+          >
 
-<div class="cdms-search-actions">
+          <div>
 
-<button
-type="button"
-class="cdms-primary-search"
-id="runCdmsSearchBtn"
->
-Search CDMS
-</button>
+            <span class="profile-label">
+              PhD Researcher
+            </span>
 
-<button
-type="button"
-class="cdms-reset-search"
-id="resetCdmsSearchBtn"
->
-Clear
-</button>
+            <h3>
+              Researcher profile
+            </h3>
 
-</div>
+            <p>
+              Research area, project summary and profile link
+              will be added here.
+            </p>
 
-</div>
+            <span class="text-link">
+              Profile coming soon
+            </span>
 
+          </div>
 
-<!-- =====================================================
-     RESEARCH LINKS
-     ===================================================== -->
+        </article>
 
-<div class="cdms-search-links">
 
-<h3>
-Research Links
-</h3>
+      </div>
 
-<div class="cdms-link-grid">
+    </section>
 
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/research"
-target="_blank"
-rel="noopener noreferrer"
->
-CDMS Research
-</a>
 
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research"
-target="_blank"
-rel="noopener noreferrer"
->
-Higher Degree Research
-</a>
+    <!-- ===================================================
+         CONTACT
+         =================================================== -->
 
-<a
-href="https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research/finding-a-supervisor"
-target="_blank"
-rel="noopener noreferrer"
->
-Find a Supervisor
-</a>
+    <section
+      class="contact-section content-section reveal"
+      id="contact"
+      aria-labelledby="contact-title"
+    >
 
-<a
-href="https://researchers.westernsydney.edu.au/"
-target="_blank"
-rel="noopener noreferrer"
->
-Research Profiles
-</a>
+      <div class="section-heading">
 
-<a
-href="https://researchers.westernsydney.edu.au/en/organisations/school-of-computer-data-mathematical-sciences-2/"
-target="_blank"
-rel="noopener noreferrer"
->
-CDMS Research Profiles
-</a>
+        <div>
 
-</div>
+          <p class="eyebrow eyebrow-dark">
+            Get in touch
+          </p>
 
-</div>
+          <h2 id="contact-title">
+            Contact
+          </h2>
 
+        </div>
 
-<!-- =====================================================
-     CONTACTS
-     ===================================================== -->
+        <p>
+          Use the relevant contact for research supervision,
+          HDR coordination or administration.
+        </p>
 
-<div class="cdms-search-contacts">
+      </div>
 
-<h3>
-Contacts
-</h3>
 
-<div class="cdms-contact-list">
+      <div class="contact-grid">
 
 
-<div class="cdms-contact-row">
+        <article class="contact-card">
 
-<div class="cdms-contact-person">
+          <div class="contact-avatar">
+            KL
+          </div>
 
-<strong>
-Professor Kurt Langfeld
-</strong>
+          <div>
 
-<span>
-Dean — School of Computer,
-Data and Mathematical Sciences
-</span>
+            <h3>
+              Professor Kurt Langfeld
+            </h3>
 
-</div>
+            <p>
+              Dean, CDMS
+            </p>
 
-<a
-class="cdms-contact-button"
-href="mailto:K.Langfeld@westernsydney.edu.au"
->
-Contact
-</a>
+            <a href="mailto:K.Langfeld@westernsydney.edu.au">
+              K.Langfeld@westernsydney.edu.au
+            </a>
 
-</div>
+          </div>
 
+        </article>
 
-<div class="cdms-contact-row">
 
-<div class="cdms-contact-person">
+        <article class="contact-card">
 
-<strong>
-Associate Professor Kenan M. Matawie
-</strong>
+          <div class="contact-avatar">
+            KM
+          </div>
 
-<span>
-Director, HDR &amp; Honours
-</span>
+          <div>
 
-</div>
+            <h3>
+              Associate Professor Kenan M. Matawie
+            </h3>
 
-<a
-class="cdms-contact-button"
-href="mailto:K.Matawie@westernsydney.edu.au"
->
-Contact
-</a>
+            <p>
+              Director, HDR &amp; Honours
+            </p>
 
-</div>
+            <a href="mailto:K.Matawie@westernsydney.edu.au">
+              K.Matawie@westernsydney.edu.au
+            </a>
 
+          </div>
 
-<div class="cdms-contact-row">
+        </article>
 
-<div class="cdms-contact-person">
 
-<strong>
-Professor Athula Ginige
-</strong>
+        <article class="contact-card">
 
-<span>
-Director, Research
-</span>
+          <div class="contact-avatar">
+            AG
+          </div>
 
-</div>
+          <div>
 
-<a
-class="cdms-contact-button"
-href="mailto:A.Ginige@westernsydney.edu.au"
->
-Contact
-</a>
+            <h3>
+              Professor Athula Ginige
+            </h3>
 
-</div>
+            <p>
+              Director, Research
+            </p>
 
+            <a href="mailto:A.Ginige@westernsydney.edu.au">
+              A.Ginige@westernsydney.edu.au
+            </a>
 
-<div class="cdms-contact-row">
+          </div>
 
-<div class="cdms-contact-person">
+        </article>
 
-<strong>
-Laila Alkhouri
-</strong>
 
-<span>
-CDMS HDR Admin Contact
-</span>
+        <article class="contact-card">
 
-</div>
+          <div class="contact-avatar">
+            HDR
+          </div>
 
-<a
-class="cdms-contact-button"
-href="mailto:L.Alkhouri@westernsydney.edu.au"
->
-Contact
-</a>
+          <div>
 
-</div>
+            <h3>
+              HDR Admin Contact
+            </h3>
 
-</div>
+            <p>
+              CDMS HDR Administration
+            </p>
 
-</div>
+            <span class="contact-coming-soon">
+              Contact details coming soon
+            </span>
 
-</div>
+          </div>
 
-</div>
+        </article>
 
 
-<footer>
+      </div>
 
-Unofficial research profile page for
-CDMS-related HDR navigation.
+    </section>
 
-For official information,
-visit Western Sydney University.
 
-</footer>
+  </div>
 
 
-<script>
+  <!-- =====================================================
+       FOOTER
+       ===================================================== -->
 
+  <footer class="site-footer">
 
-/* =====================================================
-   ROTATING BANNER
-   ===================================================== */
+    <div>
 
-const bannerSlides =
-document.querySelectorAll(
-".banner-slide"
-);
+      <strong>
+        CDMS HDR Hub
+      </strong>
 
-const bannerIndicators =
-document.querySelectorAll(
-".banner-indicator"
-);
+      <span>
+        Prototype research navigation page.
+        For official information, use Western Sydney University sources.
+      </span>
 
-let currentBannerSlide =
-0;
+    </div>
 
-let bannerTimer;
+  </footer>
 
 
-function showBannerSlide(
-index
-) {
+  <!-- =====================================================
+       SUPERVISOR MODAL
+       ===================================================== -->
 
-bannerSlides.forEach(
-function(slide) {
+  <div
+    class="modal"
+    id="supervisorModal"
+    aria-hidden="true"
+  >
 
-slide.classList.remove(
-"active"
-);
+    <div
+      class="modal-backdrop"
+      data-close-modal="supervisorModal"
+    ></div>
 
-}
-);
 
-bannerIndicators.forEach(
-function(indicator) {
+    <div
+      class="modal-dialog modal-dialog-wide"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="supervisorModalTitle"
+    >
 
-indicator.classList.remove(
-"active"
-);
+      <button
+        class="modal-close"
+        type="button"
+        data-close-modal="supervisorModal"
+        aria-label="Close supervisor profile"
+      >
+        ×
+      </button>
 
-}
-);
 
-currentBannerSlide =
-index;
+      <div class="supervisor-modal-header">
 
-bannerSlides[
-currentBannerSlide
-]
-.classList
-.add(
-"active"
-);
+        <img
+          id="supervisorPhoto"
+          src=""
+          alt=""
+        >
 
-bannerIndicators[
-currentBannerSlide
-]
-.classList
-.add(
-"active"
-);
+        <div>
 
-}
+          <p class="eyebrow eyebrow-dark">
+            Supervisor profile
+          </p>
 
+          <h2 id="supervisorModalTitle">
+          </h2>
 
-function nextBannerSlide() {
+          <p id="supervisorTitle">
+          </p>
 
-const nextSlide =
-(
-currentBannerSlide + 1
-)
-%
-bannerSlides.length;
+        </div>
 
-showBannerSlide(
-nextSlide
-);
+      </div>
 
-}
 
+      <div class="modal-section">
 
-function startBannerRotation() {
+        <h3>
+          Available for supervision
+        </h3>
 
-clearInterval(
-bannerTimer
-);
+        <div
+          class="badge-row"
+          id="supervisionAvailability"
+        ></div>
 
-bannerTimer =
-setInterval(
-nextBannerSlide,
-4500
-);
+      </div>
 
-}
 
+      <div class="modal-section">
 
-bannerIndicators.forEach(
-function(
-indicator
-) {
+        <h3>
+          Disciplines / Research Themes
+        </h3>
 
-indicator.addEventListener(
-"click",
-function() {
+        <p id="supervisorThemes"></p>
 
-const slideIndex =
-Number(
-this.dataset.slide
-);
+      </div>
 
-showBannerSlide(
-slideIndex
-);
 
-startBannerRotation();
+      <div class="modal-section">
 
-}
-);
+        <h3>
+          Research Interests and Expertise
+        </h3>
 
-}
-);
+        <p id="supervisorInterests"></p>
 
-startBannerRotation();
+      </div>
 
 
-/* =====================================================
-   SUPERVISOR DROPDOWN NAVIGATION
-   ===================================================== */
+      <div class="modal-section">
 
-const focusSupervisorBtn =
-document.getElementById(
-"focusSupervisorBtn"
-);
+        <h3>
+          Current Research / Projects
+        </h3>
 
+        <ul id="supervisorProjects"></ul>
 
-function focusAndOpenSupervisorSelect() {
+      </div>
 
-const select =
-document.getElementById(
-"supervisorSelect"
-);
 
-select.focus();
+      <div class="modal-section">
 
-select.classList.add(
-"supervisor-highlight"
-);
+        <h3>
+          Contact
+        </h3>
 
-setTimeout(
-function() {
+        <div id="supervisorContact"></div>
 
-select.classList.remove(
-"supervisor-highlight"
-);
+      </div>
 
-},
-1800
-);
 
+      <div class="modal-section">
 
-if (
-typeof select.showPicker ===
-"function"
-) {
+        <h3>
+          Profile links
+        </h3>
 
-try {
+        <div
+          class="profile-links"
+          id="supervisorLinks"
+        ></div>
 
-select.showPicker();
+      </div>
 
-}
-catch (error) {
+    </div>
 
-}
+  </div>
 
-}
 
-}
+  <!-- =====================================================
+       COURSE MODAL
+       ===================================================== -->
 
+  <div
+    class="modal"
+    id="courseModal"
+    aria-hidden="true"
+  >
 
-function openSupervisorPicker() {
+    <div
+      class="modal-backdrop"
+      data-close-modal="courseModal"
+    ></div>
 
-focusAndOpenSupervisorSelect();
 
-}
+    <div
+      class="modal-dialog"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="courseModalTitle"
+    >
 
+      <button
+        class="modal-close"
+        type="button"
+        data-close-modal="courseModal"
+        aria-label="Close course details"
+      >
+        ×
+      </button>
 
-function goToSupervisorSelector(
-event
-) {
 
-if (event) {
+      <p class="eyebrow eyebrow-dark">
+        Research pathway
+      </p>
 
-event.preventDefault();
+      <h2 id="courseModalTitle">
+      </h2>
 
-}
+      <p id="courseModalSummary">
+      </p>
 
-const select =
-document.getElementById(
-"supervisorSelect"
-);
+      <ul
+        class="course-modal-list"
+        id="courseModalList"
+      ></ul>
 
-select.scrollIntoView({
-behavior: "smooth",
-block: "center",
-inline: "nearest"
-});
+      <a
+        class="button button-primary button-full"
+        id="courseModalLink"
+        href="#"
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        Open official course page
+      </a>
 
-setTimeout(
-function() {
+    </div>
 
-focusAndOpenSupervisorSelect();
+  </div>
 
-},
-650
-);
 
-}
+  <!-- =====================================================
+       SEARCH CDMS MODAL
 
+       Laila removed.
+       Generic HDR Admin Contact retained.
+       ===================================================== -->
 
-focusSupervisorBtn
-.addEventListener(
-"click",
-openSupervisorPicker
-);
+  <div
+    class="modal"
+    id="cdmsSearchModal"
+    aria-hidden="true"
+  >
 
+    <div
+      class="modal-backdrop"
+      data-close-modal="cdmsSearchModal"
+    ></div>
 
-/* =====================================================
-   SEARCH CDMS
-   ===================================================== */
 
-const cdmsSearchModal =
-document.getElementById(
-"cdmsSearchModal"
-);
+    <div
+      class="modal-dialog modal-dialog-wide"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="cdmsSearchTitle"
+    >
 
-const openCdmsSearchBtn =
-document.getElementById(
-"openCdmsSearchBtn"
-);
+      <button
+        class="modal-close"
+        type="button"
+        data-close-modal="cdmsSearchModal"
+        aria-label="Close Search CDMS"
+      >
+        ×
+      </button>
 
-const closeCdmsSearchBtn =
-document.getElementById(
-"closeCdmsSearchBtn"
-);
 
-const cdmsSearchBackdrop =
-document.getElementById(
-"cdmsSearchBackdrop"
-);
+      <p class="eyebrow eyebrow-dark">
+        Explore CDMS
+      </p>
 
-const runCdmsSearchBtn =
-document.getElementById(
-"runCdmsSearchBtn"
-);
+      <h2 id="cdmsSearchTitle">
+        Search CDMS
+      </h2>
 
-const resetCdmsSearchBtn =
-document.getElementById(
-"resetCdmsSearchBtn"
-);
+      <p>
+        Search research pages, researcher profiles,
+        supervisors and research-degree information.
+      </p>
 
 
-const cdmsDegreeLinks = {
+      <div class="search-grid">
 
-mres:
-"https://www.westernsydney.edu.au/future/study/courses/research/master-of-research",
 
-mphil:
-"https://www.westernsydney.edu.au/future/study/courses/research/master-of-philosophy",
+        <div class="field-group field-full">
 
-mict:
-"https://www.westernsydney.edu.au/future/study/courses/research/master-of-information-and-communications-technology-research",
+          <label for="cdmsKeyword">
+            Keyword
+          </label>
 
-mai:
-"https://www.westernsydney.edu.au/future/study/courses/research/master-of-artificial-intelligence-research",
+          <input
+            id="cdmsKeyword"
+            type="search"
+            placeholder="Example: health data, AI, statistics"
+          >
 
-phd:
-"https://www.westernsydney.edu.au/future/study/courses/research/doctor-of-philosophy"
+        </div>
 
-};
 
+        <div class="field-group">
 
-const cdmsThemeLinks = {
+          <label for="cdmsName">
+            Search by Name
+          </label>
 
-"theme-sustainability":
-"https://www.westernsydney.edu.au/schools/socdms/research/computing-for-sustainability-and-equality",
+          <input
+            id="cdmsName"
+            type="search"
+            placeholder="Example: Kenan Matawie"
+          >
 
-"theme-foundations":
-"https://www.westernsydney.edu.au/schools/socdms/research/foundations-algorithms-and-discovery",
+        </div>
 
-"theme-intelligent":
-"https://www.westernsydney.edu.au/schools/socdms/research/intelligent-decision-making"
 
-};
+        <div class="field-group">
 
+          <label for="cdmsDegree">
+            Research Degree
+          </label>
 
-const cdmsAreaLinks = {
+          <select id="cdmsDegree">
 
-"Computer Science":
-"https://www.westernsydney.edu.au/schools/socdms/research",
+            <option value="">
+              Any research degree
+            </option>
 
-"Information Systems":
-"https://www.westernsydney.edu.au/schools/socdms/research",
+            <option value="mres">
+              Master of Research (MRes)
+            </option>
 
-"Data Science":
-"https://www.westernsydney.edu.au/schools/socdms/research",
+            <option value="mphil">
+              Master of Philosophy (MPhil)
+            </option>
 
-"Statistics":
-"https://www.westernsydney.edu.au/schools/socdms/research/foundations-algorithms-and-discovery",
+            <option value="mict">
+              Master of Information and Communications Technology (Research)
+            </option>
 
-"Mathematics Statistics":
-"https://www.westernsydney.edu.au/schools/socdms/research/foundations-algorithms-and-discovery",
+            <option value="mai">
+              Master of Artificial Intelligence (Research)
+            </option>
 
-"Health Informatics":
-"https://www.westernsydney.edu.au/schools/socdms/research",
+            <option value="phd">
+              Doctor of Philosophy (PhD)
+            </option>
 
-"Artificial Intelligence":
-"https://www.westernsydney.edu.au/schools/socdms/research/intelligent-decision-making",
+          </select>
 
-"Machine Learning":
-"https://www.westernsydney.edu.au/schools/socdms/research/intelligent-decision-making",
+        </div>
 
-"Distributed Systems":
-"https://www.westernsydney.edu.au/schools/socdms/research",
 
-"Cyber Security":
-"https://www.westernsydney.edu.au/schools/socdms/research"
+        <div class="field-group field-full">
 
-};
+          <label for="cdmsArea">
+            Area / Subject
+          </label>
 
+          <select id="cdmsArea">
 
-const academicLinks = {
+            <option value="">
+              Any research area
+            </option>
 
-"kurt langfeld":
-"https://researchers.westernsydney.edu.au/en/persons/kurt-langfeld/",
+            <option value="Artificial Intelligence">
+              Artificial Intelligence
+            </option>
 
-"professor kurt langfeld":
-"https://researchers.westernsydney.edu.au/en/persons/kurt-langfeld/",
+            <option value="Data Science">
+              Data Science
+            </option>
 
-"kenan matawie":
-"https://researchers.westernsydney.edu.au/en/persons/kenan-matawie/",
+            <option value="Statistics">
+              Statistics
+            </option>
 
-"kenan m matawie":
-"https://researchers.westernsydney.edu.au/en/persons/kenan-matawie/",
+            <option value="Mathematics">
+              Mathematics
+            </option>
 
-"kenan m. matawie":
-"https://researchers.westernsydney.edu.au/en/persons/kenan-matawie/",
+            <option value="Health Informatics">
+              Health Informatics
+            </option>
 
-"associate professor kenan matawie":
-"https://researchers.westernsydney.edu.au/en/persons/kenan-matawie/",
+            <option value="Machine Learning">
+              Machine Learning
+            </option>
 
-"athula ginige":
-"https://researchers.westernsydney.edu.au/en/persons/athula-ginige/",
+            <option value="Distributed Systems">
+              Distributed Systems
+            </option>
 
-"professor athula ginige":
-"https://researchers.westernsydney.edu.au/en/persons/athula-ginige/"
+            <option value="Cyber Security">
+              Cyber Security
+            </option>
 
-};
+          </select>
 
+        </div>
 
-const cdmsSupervisorDirectory =
-"https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research/finding-a-supervisor";
 
-const researchProfilesBase =
-"https://researchers.westernsydney.edu.au/";
+        <div class="search-actions field-full">
 
+          <button
+            class="button button-primary"
+            id="runCdmsSearchBtn"
+            type="button"
+          >
+            Search CDMS
+          </button>
 
-function openCdmsSearch() {
+          <button
+            class="button button-light"
+            id="resetCdmsSearchBtn"
+            type="button"
+          >
+            Clear
+          </button>
 
-cdmsSearchModal
-.classList
-.add(
-"active"
-);
+        </div>
 
-cdmsSearchModal
-.setAttribute(
-"aria-hidden",
-"false"
-);
 
-document.body.style.overflow =
-"hidden";
+      </div>
 
-setTimeout(
-function() {
 
-document
-.getElementById(
-"cdmsKeyword"
-)
-.focus();
+      <div class="modal-section">
 
-},
-100
-);
+        <h3>
+          Research Links
+        </h3>
 
-}
+        <div class="profile-links">
 
+          <a
+            href="https://www.westernsydney.edu.au/schools/socdms/research"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            CDMS Research
+          </a>
 
-function closeCdmsSearch() {
+          <a
+            href="https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Higher Degree Research
+          </a>
 
-cdmsSearchModal
-.classList
-.remove(
-"active"
-);
+          <a
+            href="https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research/finding-a-supervisor"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            Finding a Supervisor
+          </a>
 
-cdmsSearchModal
-.setAttribute(
-"aria-hidden",
-"true"
-);
+          <a
+            href="https://researchers.westernsydney.edu.au/en/organisations/school-of-computer-data-mathematical-sciences-2/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            CDMS Research Profiles
+          </a>
 
-document.body.style.overflow =
-"";
+        </div>
 
-}
+      </div>
 
 
-function resetCdmsSearch() {
+      <div class="modal-section admin-modal-card">
 
-document
-.getElementById(
-"cdmsKeyword"
-)
-.value =
-"";
+        <h3>
+          HDR Admin Contact
+        </h3>
 
-document
-.getElementById(
-"cdmsName"
-)
-.value =
-"";
+        <p>
+          General questions about research applications,
+          administration and candidature.
+        </p>
 
-document
-.getElementById(
-"cdmsDegree"
-)
-.value =
-"";
+        <span class="contact-coming-soon">
+          Contact details coming soon
+        </span>
 
-document
-.getElementById(
-"cdmsArea"
-)
-.value =
-"";
+      </div>
 
-document
-.getElementById(
-"cdmsKeyword"
-)
-.focus();
+    </div>
 
-}
+  </div>
 
 
-function openResearchSearch(
-query
-) {
+  <!-- =====================================================
+       JAVASCRIPT
+       ===================================================== -->
 
-const cleanQuery =
-query.trim();
+  <script>
 
-if (!cleanQuery) {
+    /*
+     * Broad area mapping used for the prototype filter.
+     * This does NOT expose the protected detailed supervisor
+     * research-interest fields.
+     *
+     * We can replace this map later with the final approved
+     * supervisor-to-area mapping.
+     */
 
-window.open(
-researchProfilesBase,
-"_blank",
-"noopener,noreferrer"
-);
+    const areaMap = {
 
-return;
+      kenan: [
+        "Statistics & Mathematical Sciences",
+        "Data Science & Analytics",
+        "Digital Health"
+      ],
 
-}
+      rodrigo: [
+        "Computing Systems",
+        "Data Science & Analytics"
+      ],
 
-const slug =
-cleanQuery
-.toLowerCase()
-.normalize(
-"NFD"
-)
-.replace(
-/[\u0300-\u036f]/g,
-""
-)
-.replace(
-/[^a-z0-9]+/g,
-"-"
-)
-.replace(
-/^-+|-+$/g,
-""
-);
+      bahman: [
+        "Computing Systems",
+        "Data Science & Analytics"
+      ],
 
+      james: [
+        "Statistics & Mathematical Sciences"
+      ],
 
-const searchUrl =
-"https://researchers.westernsydney.edu.au/en/searchAll/index/"
-+
-encodeURIComponent(
-slug
-);
+      mengfan: [
+        "Artificial Intelligence",
+        "Data Science & Analytics"
+      ],
 
+      junda: [
+        "Artificial Intelligence",
+        "Computing Systems"
+      ],
 
-window.open(
-searchUrl,
-"_blank",
-"noopener,noreferrer"
-);
+      zhigang: [
+        "Computing Systems"
+      ],
 
-}
+      rhys: [
+        "Statistics & Mathematical Sciences"
+      ],
 
+      anupama: [
+        "Information Systems & ICT"
+      ],
 
-function runCdmsSearch() {
+      weisheng: [
+        "Computing Systems"
+      ],
 
-const keyword =
-document
-.getElementById(
-"cdmsKeyword"
-)
-.value
-.trim();
+      jolin: [
+        "Artificial Intelligence",
+        "Data Science & Analytics"
+      ],
 
+      farnaz: [
+        "Artificial Intelligence",
+        "Information Systems & ICT"
+      ],
 
-const academicName =
-document
-.getElementById(
-"cdmsName"
-)
-.value
-.trim();
+      rosalind: [
+        "Artificial Intelligence",
+        "Information Systems & ICT"
+      ],
 
+      quang: [
+        "Data Science & Analytics",
+        "Artificial Intelligence"
+      ],
 
-const degree =
-document
-.getElementById(
-"cdmsDegree"
-)
-.value;
+      nabil: [
+        "Information Systems & ICT"
+      ],
 
+      jim: [
+        "Digital Health",
+        "Data Science & Analytics"
+      ],
 
-const area =
-document
-.getElementById(
-"cdmsArea"
-)
-.value;
+      tomas: [
+        "Artificial Intelligence",
+        "Computing Systems"
+      ],
 
+      nicholas: [
+        "Cybersecurity & Privacy",
+        "Computing Systems"
+      ],
 
-if (academicName) {
+      ana: [
+        "Information Systems & ICT"
+      ],
 
-const normalisedName =
-academicName
-.toLowerCase()
-.trim();
+      dongmo: [
+        "Artificial Intelligence",
+        "Statistics & Mathematical Sciences"
+      ],
 
+      omar: [
+        "Artificial Intelligence",
+        "Information Systems & ICT"
+      ],
 
-if (
-academicLinks[
-normalisedName
-]
-) {
+      vernon: [
+        "Artificial Intelligence",
+        "Computing Systems"
+      ],
 
-window.open(
-academicLinks[
-normalisedName
-],
-"_blank",
-"noopener,noreferrer"
-);
+      thanhtung: [
+        "Computing Systems",
+        "Data Science & Analytics"
+      ],
 
-return;
+      azadeh: [
+        "Artificial Intelligence",
+        "Digital Health"
+      ],
 
-}
+      laurence: [
+        "Data Science & Analytics",
+        "Artificial Intelligence"
+      ],
 
-}
+      farhad: [
+        "Artificial Intelligence",
+        "Data Science & Analytics"
+      ],
 
+      liwan: [
+        "Data Science & Analytics",
+        "Statistics & Mathematical Sciences"
+      ],
 
-if (
-academicName ||
-keyword
-) {
+      evan: [
+        "Statistics & Mathematical Sciences",
+        "Data Science & Analytics"
+      ],
 
-const searchTerms =
-[];
+      jinglei: [
+        "Artificial Intelligence",
+        "Data Science & Analytics"
+      ]
 
+    };
 
-if (academicName) {
 
-searchTerms.push(
-academicName
-);
+    const placeholderThemes =
+      "Broad research-area information will be added after content approval.";
 
-}
 
+    const placeholderInterests =
+      "Detailed research interests and expertise will be added after content approval.";
 
-if (keyword) {
 
-searchTerms.push(
-keyword
-);
+    const placeholderProjects = [
+      "Current project information will be added after content approval."
+    ];
 
-}
 
+    const sharedSupervisorAvatar =
+      "images/supervisors/Profile Avatar.jpg";
 
-if (
-area &&
-!area.startsWith(
-"theme-"
-)
-) {
 
-searchTerms.push(
-area
-);
+    function makeSupervisor(
+      name,
+      availability,
+      links
+    ) {
 
-}
+      return {
 
+        name: name,
 
-openResearchSearch(
-searchTerms.join(
-" "
-)
-);
+        title:
+          "Research Supervisor",
 
-return;
+        photo:
+          sharedSupervisorAvatar,
 
-}
+        email:
+          "",
 
+        availability:
+          availability,
 
-if (
-degree &&
-cdmsDegreeLinks[
-degree
-]
-) {
+        themes:
+          placeholderThemes,
 
-window.open(
-cdmsDegreeLinks[
-degree
-],
-"_blank",
-"noopener,noreferrer"
-);
+        interests:
+          placeholderInterests,
 
-return;
+        projects:
+          placeholderProjects.slice(),
 
-}
+        links:
+          links
 
+      };
 
-if (
-area &&
-cdmsThemeLinks[
-area
-]
-) {
+    }
 
-window.open(
-cdmsThemeLinks[
-area
-],
-"_blank",
-"noopener,noreferrer"
-);
 
-return;
+    /*
+     * Supervisor list retained from the earlier dataset.
+     */
 
-}
+    const supervisors = {
 
 
-if (
-area &&
-cdmsAreaLinks[
-area
-]
-) {
+      kenan: {
 
-window.open(
-cdmsAreaLinks[
-area
-],
-"_blank",
-"noopener,noreferrer"
-);
+        name:
+          "Associate Professor Kenan M. Matawie",
 
-return;
+        title:
+          "Director, HDR & Honours",
 
-}
+        photo:
+          "images/supervisors/kenan-matawie.jpg",
 
+        email:
+          "K.Matawie@westernsydney.edu.au",
 
-window.open(
-cdmsSupervisorDirectory,
-"_blank",
-"noopener,noreferrer"
-);
+        availability: [
 
-}
+          "MICTres: No",
 
+          "MAIres: Possible",
 
-openCdmsSearchBtn
-.addEventListener(
-"click",
-openCdmsSearch
-);
+          "MPhil: Yes",
 
-closeCdmsSearchBtn
-.addEventListener(
-"click",
-closeCdmsSearch
-);
+          "MRes: Yes",
 
-cdmsSearchBackdrop
-.addEventListener(
-"click",
-closeCdmsSearch
-);
+          "PhD: Yes"
 
-runCdmsSearchBtn
-.addEventListener(
-"click",
-runCdmsSearch
-);
+        ],
 
-resetCdmsSearchBtn
-.addEventListener(
-"click",
-resetCdmsSearch
-);
+        themes:
+          "Statistics – Advanced Statistical Modelling, Methodological Innovation, Data-Driven Decision Intelligence",
 
+        interests:
+          "Application and development of statistical modelling and advanced statistical methodologies across multidisciplinary domains using real-world data. Research interests include health analytics, artificial intelligence, machine learning, predictive modelling, data visualisation, information retrieval, large language models and data-driven decision-making.",
 
-[
-"cdmsKeyword",
-"cdmsName"
-]
-.forEach(
-function(id) {
+        projects: [
 
-document
-.getElementById(
-id
-)
-.addEventListener(
-"keydown",
-function(event) {
+          "Advanced Statistical Modelling and Data Analytics for Health and Clinical Applications",
 
-if (
-event.key ===
-"Enter"
-) {
+          "Digital Health, Audiology Analytics and Predictive Modelling for Personalised Healthcare",
 
-runCdmsSearch();
+          "Federated Learning, Fairness and Distributed Statistical Modelling for Responsible Data Intelligence",
 
-}
+          "Statistical and Computational Modelling for Dementia Genetics and Biomedical Data Analytics",
 
-}
-);
+          "Document Modelling, Parameter Estimation and Intelligent Information Retrieval"
 
-}
-);
+        ],
 
+        links: [
 
-/* =====================================================
-   SUPERVISOR DATA
-   ===================================================== */
+          {
+            label:
+              "Western Sydney University Profile",
 
-const placeholderThemes =
-"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.";
+            url:
+              "https://researchers.westernsydney.edu.au/en/persons/kenan-matawie/"
+          },
 
-const placeholderInterests =
-"Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur vitae sapien sed neque facilisis tincidunt. Integer posuere, lorem at tristique malesuada, neque velit interdum magna, vitae consectetur lorem ipsum sed erat.";
+          {
+            label:
+              "ORCID",
 
-const placeholderProjects = [
+            url:
+              "https://orcid.org/0000-0002-1202-9682"
+          },
 
-"Lorem Ipsum Research Project",
+          {
+            label:
+              "Google Scholar",
 
-"Dolor Sit Amet Research Initiative",
+            url:
+              "https://scholar.google.com/scholar?q=Kenan+Matawie"
+          }
 
-"Consectetur Adipiscing Study"
+        ]
 
-];
+      },
 
 
-const sharedSupervisorAvatar =
-"images/supervisors/Profile Avatar.jpg";
+      rodrigo:
 
+        makeSupervisor(
 
-function makeSupervisor(
-name,
-availability,
-links
-) {
+          "Rodrigo Neves Calheiros",
 
-return {
+          [
+            "MICTres: Yes",
+            "MAIres: Possible",
+            "MPhil: Possible",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-name:
-name,
+          [
 
-title:
-"Research Supervisor",
+            {
+              label:
+                "Google Scholar",
 
-photo:
-sharedSupervisorAvatar,
+              url:
+                "https://scholar.google.com/citations?user=Fj8MuyEAAAAJ&hl=en"
+            },
 
-email:
-"",
+            {
+              label:
+                "Western Sydney University Profile",
 
-demo:
-false,
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/rodrigo-neves-calheiros/"
+            }
 
-availability:
-availability,
+          ]
 
-themes:
-placeholderThemes,
+        ),
 
-interests:
-placeholderInterests,
 
-projects:
-placeholderProjects.slice(),
+      bahman:
 
-links:
-links
+        makeSupervisor(
 
-};
+          "Bahman Javadi",
 
-}
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
+          [
 
-/* =====================================================
-   29 SUPERVISORS
-   ===================================================== */
+            {
+              label:
+                "Western Sydney University Profile",
 
-const supervisors = {
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/bahman-javadi-jahantigh/"
+            }
 
+          ]
 
-kenan: {
+        ),
 
-name:
-"Associate Professor Kenan M. Matawie",
 
-title:
-"Director, HDR & Honours",
+      james:
 
-photo:
-"images/supervisors/kenan-matawie.jpg",
+        makeSupervisor(
 
-email:
-"K.Matawie@westernsydney.edu.au",
+          "James East",
 
-demo:
-false,
+          [
+            "MICTres: No",
+            "MAIres: No",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-availability: [
+          [
 
-"MICTres: No",
+            {
+              label:
+                "Google Scholar",
 
-"MAIres: Possible",
+              url:
+                "https://scholar.google.com/citations?user=djgfxZ0AAAAJ"
+            },
 
-"MPhil: Yes",
+            {
+              label:
+                "ORCID",
 
-"MRes: Yes",
+              url:
+                "https://orcid.org/0000-0001-6112-9754"
+            },
 
-"PhD: Yes"
+            {
+              label:
+                "arXiv",
 
-],
+              url:
+                "https://arxiv.org/search/math?searchtype=author&query=East,+J"
+            }
 
-themes:
-"Statistics – Advanced Statistical Modelling, Methodological Innovation, Data-Driven Decision Intelligence",
+          ]
 
-interests:
-"Application and development of statistical modelling and advanced statistical methodologies across multidisciplinary domains using real-world data. Research interests include health analytics, artificial intelligence, machine learning, predictive modelling, data visualisation, heat map and spatial analytics, information retrieval, large language models (LLMs), computational linguistics, and data-driven decision-making. The research focuses on developing accurate, robust, interpretable, and scalable statistical and AI models, integrating advanced computational approaches to improve prediction, knowledge discovery, and evidence-based outcomes.",
+        ),
 
-projects: [
 
-"Advanced Statistical Modelling and Data Analytics for Health and Clinical Applications",
+      mengfan:
 
-"Digital Health, Audiology Analytics and Predictive Modelling for Personalised Healthcare",
+        makeSupervisor(
 
-"Federated Learning, Fairness and Distributed Statistical Modelling for Responsible Data Intelligence",
+          "Mengfan Lyu",
 
-"Statistical and Computational Modelling for Dementia Genetics and Biomedical Data Analytics",
+          [
+            "MICTres: No",
+            "MAIres: No",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-"Document Modelling, Parameter Estimation and Intelligent Information Retrieval"
+          [
 
-],
+            {
+              label:
+                "ORCID",
 
-links: [
+              url:
+                "https://orcid.org/0009-0005-3801-6926"
+            },
 
-{
-label:
-"Western Sydney University Profile",
+            {
+              label:
+                "Western Sydney University Profile",
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/kenan-matawie/"
-},
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/mengfan-lyu/"
+            }
 
-{
-label:
-"ORCID",
+          ]
 
-url:
-"https://orcid.org/0000-0002-1202-9682"
-},
+        ),
 
-{
-label:
-"Google Scholar",
 
-url:
-"https://scholar.google.com/scholar?hl=en&as_sdt=0%2C5&q=kenan+matawie&oq=kenan+"
-}
+      junda:
 
-]
+        makeSupervisor(
 
-},
+          "Junda Lu",
 
+          [
+            "MICTres: Possible",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Possible",
+            "PhD: Yes"
+          ],
 
-rodrigo:
-makeSupervisor(
+          [
 
-"Rodrigo Neves Calheiros",
+            {
+              label:
+                "Western Sydney University Profile",
 
-[
-"MICTres: Yes",
-"MAIres: Possible",
-"MPhil: Possible",
-"MRes: Yes",
-"PhD: Yes"
-],
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/junda-lu/"
+            }
 
-[
+          ]
 
-{
-label:
-"Google Scholar",
+        ),
 
-url:
-"https://scholar.google.com/citations?user=Fj8MuyEAAAAJ&hl=en"
-},
 
-{
-label:
-"Western Sydney University Profile",
+      zhigang:
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/rodrigo-neves-calheiros/"
-}
+        makeSupervisor(
 
-]
+          "Zhigang Lu",
 
-),
+          [
+            "MICTres: No",
+            "MAIres: No",
+            "MPhil: Yes",
+            "MRes: Possible",
+            "PhD: Yes"
+          ],
 
+          [
 
-bahman:
-makeSupervisor(
+            {
+              label:
+                "Personal Website",
 
-"Bahman Javadi",
+              url:
+                "https://zhigang.lu"
+            }
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+          ]
 
-[
+        ),
 
-{
-label:
-"Western Sydney University Profile",
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/bahman-javadi-jahantigh/"
-}
+      rhys:
 
-]
+        makeSupervisor(
 
-),
+          "Rhys Tague",
 
+          [
+            "MICTres: No",
+            "MAIres: No",
+            "MPhil: Yes",
+            "MRes: Possible",
+            "PhD: Yes"
+          ],
 
-james:
-makeSupervisor(
+          [
 
-"James East",
+            {
+              label:
+                "Google Scholar",
 
-[
-"MICTres: No",
-"MAIres: No",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+              url:
+                "https://scholar.google.com/citations?hl=en&user=CeF-3BkAAAAJ"
+            }
 
-[
+          ]
 
-{
-label:
-"Google Scholar",
+        ),
 
-url:
-"https://scholar.google.com/citations?user=djgfxZ0AAAAJ"
-},
 
-{
-label:
-"ORCID",
+      anupama:
 
-url:
-"https://orcid.org/0000-0001-6112-9754"
-},
+        makeSupervisor(
 
-{
-label:
-"arXiv",
+          "Anupama Ginige",
 
-url:
-"https://arxiv.org/search/math?searchtype=author&query=East,+J"
-}
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-]
+          []
 
-),
+        ),
 
 
-mengfan:
-makeSupervisor(
+      weisheng:
 
-"Mengfan Lyu",
+        makeSupervisor(
 
-[
-"MICTres: No",
-"MAIres: No",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+          "Weisheng Si",
 
-[
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-{
-label:
-"ORCID",
+          [
 
-url:
-"https://orcid.org/0009-0005-3801-6926"
-},
+            {
+              label:
+                "Western Sydney University Profile",
 
-{
-label:
-"Western Sydney University Profile",
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/weisheng-si/"
+            }
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/mengfan-lyu/"
-}
+          ]
 
-]
+        ),
 
-),
 
+      jolin:
 
-junda:
-makeSupervisor(
+        makeSupervisor(
 
-"Junda Lu",
+          "Zhonglin (Jolin) Qu",
 
-[
-"MICTres: Possible",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Possible",
-"PhD: Yes"
-],
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-[
+          [
 
-{
-label:
-"Western Sydney University Profile",
+            {
+              label:
+                "Google Scholar",
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/junda-lu/"
-}
+              url:
+                "https://scholar.google.com/citations?user=1o6I4MYAAAAJ&hl=en"
+            }
 
-]
+          ]
 
-),
+        ),
 
 
-zhigang:
-makeSupervisor(
+      farnaz:
 
-"Zhigang Lu",
+        makeSupervisor(
 
-[
-"MICTres: No",
-"MAIres: No",
-"MPhil: Yes",
-"MRes: Possible",
-"PhD: Yes"
-],
+          "Farnaz Farid",
 
-[
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-{
-label:
-"Personal Website",
+          [
 
-url:
-"https://zhigang.lu"
-}
+            {
+              label:
+                "Western Sydney University Profile",
 
-]
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/farnaz-farid/"
+            }
 
-),
+          ]
 
+        ),
 
-rhys:
-makeSupervisor(
 
-"Rhys Tague",
+      rosalind:
 
-[
-"MICTres: No",
-"MAIres: No",
-"MPhil: Yes",
-"MRes: Possible",
-"PhD: Yes"
-],
+        makeSupervisor(
 
-[
+          "Rosalind Wang",
 
-{
-label:
-"Google Scholar",
+          [
+            "MICTres: No",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-url:
-"https://scholar.google.com/citations?hl=en&user=CeF-3BkAAAAJ"
-}
+          [
 
-]
+            {
+              label:
+                "Western Sydney University Profile",
 
-),
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/rosalind-wang/"
+            }
 
+          ]
 
-anupama:
-makeSupervisor(
+        ),
 
-"Anupama Ginige",
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+      quang:
 
-[
+        makeSupervisor(
 
-{
-label:
-"Google Scholar",
+          "Quang Vinh Nguyen",
 
-url:
-"https://scholar.google.com/citations?user=CeF-3BkAAAAJ&hl=en"
-}
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-]
+          [
 
-),
+            {
+              label:
+                "Google Scholar",
 
+              url:
+                "https://scholar.google.com/citations?user=JXNZ2AEAAAAJ&hl=en"
+            },
 
-weisheng:
-makeSupervisor(
+            {
+              label:
+                "Western Sydney University Profile",
 
-"Weisheng Si",
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/quang-vinh-nguyen/"
+            }
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+          ]
 
-[
+        ),
 
-{
-label:
-"Western Sydney University Profile",
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/weisheng-si/"
-}
+      nabil:
 
-]
+        makeSupervisor(
 
-),
+          "Nabil Giweli",
 
+          [
+            "MICTres: Yes",
+            "MAIres: Possible",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-jolin:
-makeSupervisor(
+          [
 
-"Zhonglin (Jolin) Qu",
+            {
+              label:
+                "Western Sydney University Profile",
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/nabil-giweli/"
+            }
 
-[
+          ]
 
-{
-label:
-"Google Scholar",
+        ),
 
-url:
-"https://scholar.google.com/citations?user=1o6I4MYAAAAJ&hl=en"
-}
 
-]
+      jim:
 
-),
+        makeSupervisor(
 
+          "Jim Basilakis",
 
-farnaz:
-makeSupervisor(
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-"Farnaz Farid",
+          []
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+        ),
 
-[
 
-{
-label:
-"Western Sydney University Profile",
+      tomas:
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/farnaz-farid/"
-}
+        makeSupervisor(
 
-]
+          "Tomas Trescak",
 
-),
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
+          [
 
-rosalind:
-makeSupervisor(
+            {
+              label:
+                "Google Scholar",
 
-"Rosalind Wang",
+              url:
+                "https://scholar.google.com/citations?user=BNkNq8YAAAAJ"
+            }
 
-[
-"MICTres: No",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+          ]
 
-[
+        ),
 
-{
-label:
-"Western Sydney University Profile",
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/rosalind-wang/"
-}
+      nicholas:
 
-]
+        makeSupervisor(
 
-),
+          "Nicholas Sheppard",
 
+          [
+            "MICTres: Yes",
+            "MAIres: No",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-quang:
-makeSupervisor(
+          [
 
-"Quang Vinh Nguyen",
+            {
+              label:
+                "Western Sydney University Profile",
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/nicholas-sheppard/"
+            }
 
-[
+          ]
 
-{
-label:
-"Google Scholar",
+        ),
 
-url:
-"https://scholar.google.com/citations?user=JXNZ2AEAAAAJ&hl=en"
-},
 
-{
-label:
-"Western Sydney University Profile",
+      ana:
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/quang-vinh-nguyen/"
-}
+        makeSupervisor(
 
-]
+          "Ana Hol",
 
-),
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
+          []
 
-nabil:
-makeSupervisor(
+        ),
 
-"Nabil Giweli",
 
-[
-"MICTres: Yes",
-"MAIres: Possible",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+      dongmo:
 
-[
+        makeSupervisor(
 
-{
-label:
-"Western Sydney University Profile",
+          "Dongmo Zhang",
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/nabil-giweli/"
-}
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-]
+          []
 
-),
+        ),
 
 
-jim:
-makeSupervisor(
+      omar:
 
-"Jim Basilakis",
+        makeSupervisor(
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+          "Omar Mubin",
 
-[]
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-),
+          [
 
+            {
+              label:
+                "Google Scholar",
 
-tomas:
-makeSupervisor(
+              url:
+                "https://scholar.google.com.au/citations?hl=en&user=4uczEzUAAAAJ&view_op=list_works"
+            }
 
-"Tomas Trescak",
+          ]
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+        ),
 
-[
 
-{
-label:
-"Google Scholar",
+      vernon:
 
-url:
-"https://scholar.google.com/citations?user=BNkNq8YAAAAJ"
-}
+        makeSupervisor(
 
-]
+          "Vernon Asuncion",
 
-),
+          [
+            "MICTres: No",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
+          [
 
-nicholas:
-makeSupervisor(
+            {
+              label:
+                "Western Sydney University Profile",
 
-"Nicholas Sheppard",
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/vernon-asuncion/"
+            }
 
-[
-"MICTres: Yes",
-"MAIres: No",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+          ]
 
-[
+        ),
 
-{
-label:
-"Western Sydney University Profile",
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/nicholas-sheppard/"
-}
+      thanhtung:
 
-]
+        makeSupervisor(
 
-),
+          "Thanh Tung Vu",
 
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-ana:
-makeSupervisor(
+          [
 
-"Ana Hol",
+            {
+              label:
+                "Western Sydney University Profile",
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/thanh-tung-vu/"
+            }
 
-[
+          ]
 
-{
-label:
-"Google Scholar",
+        ),
 
-url:
-"https://scholar.google.com/citations?user=FpjbmxgAAAAJ&hl=en"
-}
 
-]
+      azadeh:
 
-),
+        makeSupervisor(
 
+          "Azadeh Noori Hoshyar",
 
-dongmo:
-makeSupervisor(
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-"Dongmo Zhang",
+          [
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+            {
+              label:
+                "Google Scholar",
 
-[]
+              url:
+                "https://scholar.google.com/citations?hl=en&user=Fc_kz9wAAAAJ&view_op=list_works&sortby=pubdate"
+            }
 
-),
+          ]
 
+        ),
 
-omar:
-makeSupervisor(
 
-"Omar Mubin",
+      laurence:
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+        makeSupervisor(
 
-[
+          "Laurence Park",
 
-{
-label:
-"Google Scholar",
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-url:
-"https://scholar.google.com.au/citations?hl=en&user=4uczEzUAAAAJ&view_op=list_works"
-}
+          [
 
-]
+            {
+              label:
+                "Western Sydney University Profile",
 
-),
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/laurence-park/"
+            },
 
+            {
+              label:
+                "Google Scholar",
 
-vernon:
-makeSupervisor(
+              url:
+                "https://scholar.google.com/citations?user=W9VGXw4AAAAJ"
+            },
 
-"Vernon Asuncion",
+            {
+              label:
+                "Personal Website",
 
-[
-"MICTres: No",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+              url:
+                "https://lapark.github.io/"
+            }
 
-[
+          ]
 
-{
-label:
-"Western Sydney University Profile",
+        ),
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/vernon-asuncion/"
-}
 
-]
+      farhad:
 
-),
+        makeSupervisor(
 
+          "Farhad Ahamed",
 
-thanhtung:
-makeSupervisor(
+          [
+            "MICTres: Yes",
+            "MAIres: Yes",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-"Thanh Tung Vu",
+          [
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+            {
+              label:
+                "Google Scholar",
 
-[
+              url:
+                "https://scholar.google.com/citations?user=mh423A4AAAAJ"
+            },
 
-{
-label:
-"Western Sydney University Profile",
+            {
+              label:
+                "Western Sydney University Profile",
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/thanh-tung-vu/"
-}
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/farhad-ahamed/"
+            }
 
-]
+          ]
 
-),
+        ),
 
 
-azadeh:
-makeSupervisor(
+      liwan:
 
-"Azadeh Noori Hoshyar",
+        makeSupervisor(
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+          "Liwan Liyanage",
 
-[
+          [
+            "MICTres: Not specified",
+            "MAIres: Not specified",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-{
-label:
-"Google Scholar",
+          [
 
-url:
-"https://scholar.google.com/citations?hl=en&user=Fc_kz9wAAAAJ&view_op=list_works&sortby=pubdate"
-}
+            {
+              label:
+                "ORCID",
 
-]
+              url:
+                "https://orcid.org/0000-0003-0466-3728"
+            },
 
-),
+            {
+              label:
+                "Google Scholar",
 
+              url:
+                "https://scholar.google.com/scholar?q=Liwan+Liyanage"
+            }
 
-laurence:
-makeSupervisor(
+          ]
 
-"Laurence Park",
+        ),
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
 
-[
+      evan:
 
-{
-label:
-"Western Sydney University Profile",
+        makeSupervisor(
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/laurence-park/"
-},
+          "Evan Crawford",
 
-{
-label:
-"Google Scholar",
+          [
+            "MICTres: No",
+            "MAIres: No",
+            "MPhil: Yes",
+            "MRes: Yes",
+            "PhD: Yes"
+          ],
 
-url:
-"https://scholar.google.com/citations?user=W9VGXw4AAAAJ"
-},
+          [
 
-{
-label:
-"Personal Website",
+            {
+              label:
+                "ORCID",
 
-url:
-"https://lapark.github.io/"
-}
+              url:
+                "https://orcid.org/0000-0001-5197-1091"
+            },
 
-]
+            {
+              label:
+                "Google Scholar",
 
-),
+              url:
+                "https://scholar.google.com.au/citations?user=eoOvq5kAAAAJ&hl=en"
+            },
 
+            {
+              label:
+                "Western Sydney University Profile",
 
-farhad:
-makeSupervisor(
+              url:
+                "https://researchers.westernsydney.edu.au/en/persons/evan-crawford/"
+            }
 
-"Farhad Ahamed",
+          ]
 
-[
-"MICTres: Yes",
-"MAIres: Yes",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+        ),
 
-[
 
-{
-label:
-"Google Scholar",
+      jinglei:
 
-url:
-"https://scholar.google.com/citations?user=mh423A4AAAAJ&hl"
-},
+        makeSupervisor(
 
-{
-label:
-"Western Sydney University Profile",
+          "Jinglei Lv",
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/farhad-ahamed/"
-}
+          [
+            "MICTres: No",
+            "MAIres: No",
+            "MPhil: Possible",
+            "MRes: Possible",
+            "PhD: Yes"
+          ],
 
-]
+          [
 
-),
+            {
+              label:
+                "Google Scholar",
 
+              url:
+                "https://scholar.google.com/citations?user=jA838pcAAAAJ&hl=en"
+            }
 
-liwan:
-makeSupervisor(
+          ]
 
-"Liwan Liyanage",
+        )
 
-[
-"MICTres: Not specified",
-"MAIres: Not specified",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
 
-[
+    };
 
-{
-label:
-"ORCID",
 
-url:
-"https://orcid.org/0000-0003-0466-3728"
-},
+    /* =====================================================
+       COURSE DETAILS
+       ===================================================== */
 
-{
-label:
-"Google Scholar",
+    const courseDetails = {
 
-url:
-"https://scholar.google.com/scholar?as_ylo=2022&q=liwan+Liyanage&hl=en&as_sdt=0,5"
-}
 
-]
+      mictres: {
 
-),
+        title:
+          "Master of Information and Communications Technology (Research)",
 
+        summary:
+          "Advanced ICT study combined with supervised research training.",
 
-evan:
-makeSupervisor(
+        items: [
 
-"Evan Crawford",
+          "Two and a half years full-time.",
 
-[
-"MICTres: No",
-"MAIres: No",
-"MPhil: Yes",
-"MRes: Yes",
-"PhD: Yes"
-],
+          "Combines advanced ICT study with supervised research training.",
 
-[
+          "Supports research projects within the University or with external organisations.",
 
-{
-label:
-"ORCID",
+          "Can provide a pathway towards further Higher Degree Research."
 
-url:
-"https://orcid.org/0000-0001-5197-1091"
-},
+        ],
 
-{
-label:
-"Google Scholar",
+        link:
+          "https://www.westernsydney.edu.au/future/study/courses/research/master-of-information-and-communications-technology-research"
 
-url:
-"https://scholar.google.com.au/citations?user=eoOvq5kAAAAJ&hl=en"
-},
+      },
 
-{
-label:
-"Western Sydney University Profile",
 
-url:
-"https://researchers.westernsydney.edu.au/en/persons/evan-crawford/"
-}
+      maires: {
 
-]
+        title:
+          "Master of Artificial Intelligence (Research)",
 
-),
+        summary:
+          "Advanced Artificial Intelligence study followed by supervised AI research.",
 
+        items: [
 
-jinglei:
-makeSupervisor(
+          "Two and a half years full-time.",
 
-"Jinglei Lv",
+          "Includes advanced AI and research training.",
 
-[
-"MICTres: No",
-"MAIres: No",
-"MPhil: Possible",
-"MRes: Possible",
-"PhD: Yes"
-],
+          "Research may be undertaken within the University or with external partners.",
 
-[
+          "Designed to build preparation for further research."
 
-{
-label:
-"Google Scholar",
+        ],
 
-url:
-"https://scholar.google.com/citations?user=jA838pcAAAAJ&hl=en"
-}
+        link:
+          "https://www.westernsydney.edu.au/future/study/courses/research/master-of-artificial-intelligence-research"
 
-]
+      },
 
-)
 
-};
+      mres: {
 
+        title:
+          "Master of Research",
 
-/* =====================================================
-   OPEN SUPERVISOR PROFILE
-   ===================================================== */
+        summary:
+          "A research-training pathway combining structured preparation with a supervised research project.",
 
-function openSupervisorProfile(
-id
-) {
+        items: [
 
-if (
-!id ||
-!supervisors[
-id
-]
-) {
+          "Stage 1 develops research methods, disciplinary depth and research communication.",
 
-return;
+          "Stage 2 centres on a supervised Higher Degree Research project.",
 
-}
+          "Includes a substantial thesis or equivalent research output.",
 
+          "See the official course page for current duration and study-mode details."
 
-const supervisor =
-supervisors[
-id
-];
+        ],
 
+        link:
+          "https://www.westernsydney.edu.au/future/study/courses/research/master-of-research"
 
-document
-.getElementById(
-"supervisorName"
-)
-.textContent =
-supervisor.name;
+      }
 
 
-document
-.getElementById(
-"supervisorTitle"
-)
-.textContent =
-supervisor.title;
+    };
 
 
-const photo =
-document
-.getElementById(
-"supervisorPhoto"
-);
+    /* =====================================================
+       SEARCH CDMS LINKS
+       ===================================================== */
 
-photo.src =
-supervisor.photo;
+    const degreeLinks = {
 
-photo.alt =
-supervisor.name;
+      mres:
+        "https://www.westernsydney.edu.au/future/study/courses/research/master-of-research",
 
+      mphil:
+        "https://www.westernsydney.edu.au/future/study/courses/research/master-of-philosophy",
 
-const demoNotice =
-document
-.getElementById(
-"demoNotice"
-);
+      mict:
+        "https://www.westernsydney.edu.au/future/study/courses/research/master-of-information-and-communications-technology-research",
 
-if (
-supervisor.demo
-) {
+      mai:
+        "https://www.westernsydney.edu.au/future/study/courses/research/master-of-artificial-intelligence-research",
 
-demoNotice
-.style
-.display =
-"block";
+      phd:
+        "https://www.westernsydney.edu.au/future/study/courses/research/doctor-of-philosophy"
 
-}
-else {
+    };
 
-demoNotice
-.style
-.display =
-"none";
 
-}
+    const researcherLinks = {
 
+      "kurt langfeld":
+        "https://researchers.westernsydney.edu.au/en/persons/kurt-langfeld/",
 
-/* Availability */
+      "professor kurt langfeld":
+        "https://researchers.westernsydney.edu.au/en/persons/kurt-langfeld/",
 
-const availability =
-document
-.getElementById(
-"supervisionAvailability"
-);
+      "kenan matawie":
+        "https://researchers.westernsydney.edu.au/en/persons/kenan-matawie/",
 
-availability.innerHTML =
-"";
+      "kenan m matawie":
+        "https://researchers.westernsydney.edu.au/en/persons/kenan-matawie/",
 
-supervisor
-.availability
-.forEach(
-function(item) {
+      "kenan m. matawie":
+        "https://researchers.westernsydney.edu.au/en/persons/kenan-matawie/",
 
-const badge =
-document
-.createElement(
-"span"
-);
+      "athula ginige":
+        "https://researchers.westernsydney.edu.au/en/persons/athula-ginige/",
 
-badge.className =
-"supervision-badge";
+      "professor athula ginige":
+        "https://researchers.westernsydney.edu.au/en/persons/athula-ginige/"
 
-badge.textContent =
-item;
+    };
 
-availability
-.appendChild(
-badge
-);
 
-}
-);
+    /* =====================================================
+       SUPERVISOR FILTERING
+       ===================================================== */
 
+    const supervisorSelect =
+      document.getElementById(
+        "supervisorSelect"
+      );
 
-/* Themes */
 
-document
-.getElementById(
-"supervisorThemes"
-)
-.textContent =
-supervisor.themes;
+    const areaFilter =
+      document.getElementById(
+        "areaFilter"
+      );
 
 
-/* Interests */
+    const courseFilter =
+      document.getElementById(
+        "courseFilter"
+      );
 
-document
-.getElementById(
-"supervisorInterests"
-)
-.textContent =
-supervisor.interests;
 
+    const filterStatus =
+      document.getElementById(
+        "filterStatus"
+      );
 
-/* Projects */
 
-const projects =
-document
-.getElementById(
-"supervisorProjects"
-);
+    function courseMatch(
+      supervisor,
+      course
+    ) {
 
-projects.innerHTML =
-"";
+      if (!course) {
+        return true;
+      }
 
-supervisor
-.projects
-.forEach(
-function(project) {
 
-const li =
-document
-.createElement(
-"li"
-);
+      const entry =
+        supervisor.availability.find(
+          item =>
+            item
+              .toLowerCase()
+              .startsWith(
+                course.toLowerCase() + ":"
+              )
+        );
 
-li.textContent =
-project;
 
-projects
-.appendChild(
-li
-);
+      if (!entry) {
+        return false;
+      }
 
-}
-);
 
+      const status =
+        entry
+          .split(":")
+          .slice(1)
+          .join(":")
+          .trim()
+          .toLowerCase();
 
-/* Contact */
 
-const contact =
-document
-.getElementById(
-"supervisorContact"
-);
+      return (
+        status === "yes"
+        ||
+        status === "possible"
+      );
 
-contact.innerHTML =
-"";
+    }
 
 
-if (
-supervisor.email
-&&
-!supervisor.demo
-) {
+    function areaMatch(
+      id,
+      area
+    ) {
 
-const emailButton =
-document
-.createElement(
-"a"
-);
+      if (!area) {
+        return true;
+      }
 
-emailButton.href =
-"mailto:"
-+
-supervisor.email;
 
-emailButton.className =
-"supervisor-contact-button";
+      return (
+        areaMap[id] || []
+      )
+      .includes(
+        area
+      );
 
-emailButton.textContent =
-"Contact";
+    }
 
-emailButton.title =
-"Email "
-+
-supervisor.name;
 
-contact.appendChild(
-emailButton
-);
+    function updateSupervisorOptions() {
 
+      const selectedArea =
+        areaFilter.value;
 
-const emailText =
-document
-.createElement(
-"span"
-);
 
-emailText.className =
-"supervisor-email-text";
+      const selectedCourse =
+        courseFilter.value;
 
-emailText.textContent =
-supervisor.email;
 
-contact.appendChild(
-emailText
-);
+      const previous =
+        supervisorSelect.value;
 
-}
-else {
 
-const unavailable =
-document
-.createElement(
-"p"
-);
+      const matches =
+        Object
+          .entries(
+            supervisors
+          )
+          .filter(
+            ([id, supervisor]) =>
+              areaMatch(
+                id,
+                selectedArea
+              )
+              &&
+              courseMatch(
+                supervisor,
+                selectedCourse
+              )
+          )
+          .sort(
+            (a, b) =>
+              a[1]
+                .name
+                .localeCompare(
+                  b[1].name
+                )
+          );
 
-unavailable.className =
-"supervisor-contact-unavailable";
 
-unavailable.textContent =
-"Contact information available soon — watch this space.";
+      supervisorSelect.innerHTML =
+        '<option value="">Select a Supervisor</option>';
 
-contact.appendChild(
-unavailable
-);
 
-}
+      matches.forEach(
+        ([id, supervisor]) => {
 
+          const option =
+            document.createElement(
+              "option"
+            );
 
-/* Profile links */
 
-const links =
-document
-.getElementById(
-"supervisorLinks"
-);
+          option.value =
+            id;
 
-links.innerHTML =
-"";
 
+          option.textContent =
+            supervisor.name;
 
-if (
-supervisor
-.links
-.length ===
-0
-) {
 
-const text =
-document
-.createElement(
-"p"
-);
+          supervisorSelect.appendChild(
+            option
+          );
 
-text.textContent =
-"Profile links are not currently available.";
+        }
+      );
 
-links.appendChild(
-text
-);
 
-}
-else {
+      if (
+        matches.some(
+          ([id]) =>
+            id === previous
+        )
+      ) {
 
-supervisor
-.links
-.forEach(
-function(link) {
+        supervisorSelect.value =
+          previous;
 
-const anchor =
-document
-.createElement(
-"a"
-);
+      }
 
-anchor.href =
-link.url;
 
-anchor.target =
-"_blank";
+      const parts =
+        [];
 
-anchor.rel =
-"noopener noreferrer";
 
-anchor.textContent =
-link.label;
+      if (selectedArea) {
+        parts.push(
+          selectedArea
+        );
+      }
 
-links.appendChild(
-anchor
-);
 
-}
-);
+      if (selectedCourse) {
+        parts.push(
+          selectedCourse
+        );
+      }
 
-}
 
+      if (parts.length) {
 
-/* Open modal */
+        filterStatus.textContent =
+          matches.length
+          +
+          " supervisor"
+          +
+          (
+            matches.length === 1
+            ? ""
+            : "s"
+          )
+          +
+          " match "
+          +
+          parts.join(
+            " + "
+          );
 
-const modal =
-document
-.getElementById(
-"supervisorModal"
-);
+      }
+      else {
 
-modal.style.display =
-"block";
+        filterStatus.textContent =
+          "Showing all "
+          +
+          matches.length
+          +
+          " supervisors";
 
-document.body.style.overflow =
-"hidden";
+      }
 
+    }
 
-const modalContent =
-document
-.querySelector(
-".supervisor-modal-content"
-);
 
-modalContent.scrollTop =
-0;
+    /* =====================================================
+       MODALS
+       ===================================================== */
 
-}
+    function openModal(
+      id
+    ) {
 
+      const modal =
+        document.getElementById(
+          id
+        );
 
-/* =====================================================
-   CLOSE SUPERVISOR PROFILE
-   ===================================================== */
 
-function closeSupervisorProfile() {
+      modal.classList.add(
+        "is-open"
+      );
 
-document
-.getElementById(
-"supervisorModal"
-)
-.style
-.display =
-"none";
 
-document.body.style.overflow =
-"";
+      modal.setAttribute(
+        "aria-hidden",
+        "false"
+      );
 
-document
-.getElementById(
-"supervisorSelect"
-)
-.value =
-"";
 
-}
+      document.body.classList.add(
+        "modal-open"
+      );
 
 
-/* =====================================================
-   CLICK OUTSIDE SUPERVISOR MODAL
-   ===================================================== */
+      const focusable =
+        modal.querySelector(
+          "button, a, input, select"
+        );
 
-window.addEventListener(
-"click",
-function(event) {
 
-const modal =
-document
-.getElementById(
-"supervisorModal"
-);
+      if (focusable) {
 
-if (
-event.target ===
-modal
-) {
+        setTimeout(
+          () =>
+            focusable.focus(),
+          50
+        );
 
-closeSupervisorProfile();
+      }
 
-}
+    }
 
-}
-);
 
+    function closeModal(
+      id
+    ) {
 
-/* =====================================================
-   ESCAPE KEY
-   ===================================================== */
+      const modal =
+        document.getElementById(
+          id
+        );
 
-document.addEventListener(
-"keydown",
-function(event) {
 
-if (
-event.key !==
-"Escape"
-) {
+      modal.classList.remove(
+        "is-open"
+      );
 
-return;
 
-}
+      modal.setAttribute(
+        "aria-hidden",
+        "true"
+      );
 
 
-if (
-cdmsSearchModal
-.classList
-.contains(
-"active"
-)
-) {
+      if (
+        !document.querySelector(
+          ".modal.is-open"
+        )
+      ) {
 
-closeCdmsSearch();
+        document.body.classList.remove(
+          "modal-open"
+        );
 
-return;
+      }
 
-}
+    }
 
 
-const modal =
-document
-.getElementById(
-"supervisorModal"
-);
+    /* =====================================================
+       SUPERVISOR PROFILE
+       ===================================================== */
 
+    function openSupervisorProfile(
+      id
+    ) {
 
-if (
-modal.style.display ===
-"block"
-) {
+      if (
+        !id
+        ||
+        !supervisors[id]
+      ) {
 
-closeSupervisorProfile();
+        return;
 
-}
+      }
 
-}
-);
 
-</script>
+      const supervisor =
+        supervisors[id];
+
+
+      document
+        .getElementById(
+          "supervisorModalTitle"
+        )
+        .textContent =
+        supervisor.name;
+
+
+      document
+        .getElementById(
+          "supervisorTitle"
+        )
+        .textContent =
+        supervisor.title;
+
+
+      const photo =
+        document.getElementById(
+          "supervisorPhoto"
+        );
+
+
+      photo.src =
+        supervisor.photo;
+
+
+      photo.alt =
+        supervisor.name;
+
+
+      /* AVAILABILITY */
+
+      const availability =
+        document.getElementById(
+          "supervisionAvailability"
+        );
+
+
+      availability.innerHTML =
+        "";
+
+
+      supervisor
+        .availability
+        .forEach(
+          item => {
+
+            const badge =
+              document.createElement(
+                "span"
+              );
+
+
+            badge.className =
+              "status-badge";
+
+
+            badge.textContent =
+              item;
+
+
+            availability.appendChild(
+              badge
+            );
+
+          }
+        );
+
+
+      document
+        .getElementById(
+          "supervisorThemes"
+        )
+        .textContent =
+        supervisor.themes;
+
+
+      document
+        .getElementById(
+          "supervisorInterests"
+        )
+        .textContent =
+        supervisor.interests;
+
+
+      /* PROJECTS */
+
+      const projects =
+        document.getElementById(
+          "supervisorProjects"
+        );
+
+
+      projects.innerHTML =
+        "";
+
+
+      supervisor
+        .projects
+        .forEach(
+          project => {
+
+            const li =
+              document.createElement(
+                "li"
+              );
+
+
+            li.textContent =
+              project;
+
+
+            projects.appendChild(
+              li
+            );
+
+          }
+        );
+
+
+      /* CONTACT */
+
+      const contact =
+        document.getElementById(
+          "supervisorContact"
+        );
+
+
+      contact.innerHTML =
+        "";
+
+
+      if (
+        supervisor.email
+      ) {
+
+        const link =
+          document.createElement(
+            "a"
+          );
+
+
+        link.className =
+          "button button-secondary";
+
+
+        link.href =
+          "mailto:"
+          +
+          supervisor.email;
+
+
+        link.textContent =
+          "Contact by email";
+
+
+        contact.appendChild(
+          link
+        );
+
+      }
+      else {
+
+        contact.innerHTML =
+          '<span class="contact-coming-soon">'
+          +
+          'Contact information available soon — watch this space.'
+          +
+          '</span>';
+
+      }
+
+
+      /* PROFILE LINKS */
+
+      const links =
+        document.getElementById(
+          "supervisorLinks"
+        );
+
+
+      links.innerHTML =
+        "";
+
+
+      if (
+        supervisor.links.length
+      ) {
+
+        supervisor
+          .links
+          .forEach(
+            link => {
+
+              const anchor =
+                document.createElement(
+                  "a"
+                );
+
+
+              anchor.href =
+                link.url;
+
+
+              anchor.target =
+                "_blank";
+
+
+              anchor.rel =
+                "noopener noreferrer";
+
+
+              anchor.textContent =
+                link.label;
+
+
+              links.appendChild(
+                anchor
+              );
+
+            }
+          );
+
+      }
+      else {
+
+        links.innerHTML =
+          '<span class="contact-coming-soon">'
+          +
+          'Profile links are not currently available.'
+          +
+          '</span>';
+
+      }
+
+
+      openModal(
+        "supervisorModal"
+      );
+
+    }
+
+
+    supervisorSelect
+      .addEventListener(
+        "change",
+        () =>
+          openSupervisorProfile(
+            supervisorSelect.value
+          )
+      );
+
+
+    areaFilter
+      .addEventListener(
+        "change",
+        updateSupervisorOptions
+      );
+
+
+    courseFilter
+      .addEventListener(
+        "change",
+        updateSupervisorOptions
+      );
+
+
+    document
+      .getElementById(
+        "clearFiltersBtn"
+      )
+      .addEventListener(
+        "click",
+        () => {
+
+          areaFilter.value =
+            "";
+
+
+          courseFilter.value =
+            "";
+
+
+          supervisorSelect.value =
+            "";
+
+
+          updateSupervisorOptions();
+
+
+          supervisorSelect.focus();
+
+        }
+      );
+
+
+    /* =====================================================
+       RESEARCH AREA BUTTONS
+       ===================================================== */
+
+    document
+      .querySelectorAll(
+        "[data-area-jump]"
+      )
+      .forEach(
+        button => {
+
+          button.addEventListener(
+            "click",
+            () => {
+
+              areaFilter.value =
+                button.dataset.areaJump;
+
+
+              courseFilter.value =
+                "";
+
+
+              updateSupervisorOptions();
+
+
+              document
+                .getElementById(
+                  "find-supervisor"
+                )
+                .scrollIntoView({
+                  behavior:
+                    "smooth",
+
+                  block:
+                    "start"
+                });
+
+
+              setTimeout(
+                () =>
+                  areaFilter.focus(),
+                500
+              );
+
+            }
+          );
+
+        }
+      );
+
+
+    /* =====================================================
+       COURSE DETAILS
+       ===================================================== */
+
+    document
+      .querySelectorAll(
+        ".course-more"
+      )
+      .forEach(
+        button => {
+
+          button.addEventListener(
+            "click",
+            () => {
+
+              const course =
+                courseDetails[
+                  button.dataset.course
+                ];
+
+
+              document
+                .getElementById(
+                  "courseModalTitle"
+                )
+                .textContent =
+                course.title;
+
+
+              document
+                .getElementById(
+                  "courseModalSummary"
+                )
+                .textContent =
+                course.summary;
+
+
+              const list =
+                document.getElementById(
+                  "courseModalList"
+                );
+
+
+              list.innerHTML =
+                "";
+
+
+              course.items.forEach(
+                item => {
+
+                  const li =
+                    document.createElement(
+                      "li"
+                    );
+
+
+                  li.textContent =
+                    item;
+
+
+                  list.appendChild(
+                    li
+                  );
+
+                }
+              );
+
+
+              document
+                .getElementById(
+                  "courseModalLink"
+                )
+                .href =
+                course.link;
+
+
+              openModal(
+                "courseModal"
+              );
+
+            }
+          );
+
+        }
+      );
+
+
+    /* =====================================================
+       SEARCH CDMS
+       ===================================================== */
+
+    document
+      .getElementById(
+        "openCdmsSearchBtn"
+      )
+      .addEventListener(
+        "click",
+        () =>
+          openModal(
+            "cdmsSearchModal"
+          )
+      );
+
+
+    document
+      .querySelectorAll(
+        "[data-close-modal]"
+      )
+      .forEach(
+        element => {
+
+          element.addEventListener(
+            "click",
+            () =>
+              closeModal(
+                element.dataset.closeModal
+              )
+          );
+
+        }
+      );
+
+
+    document
+      .addEventListener(
+        "keydown",
+        event => {
+
+          if (
+            event.key ===
+            "Escape"
+          ) {
+
+            document
+              .querySelectorAll(
+                ".modal.is-open"
+              )
+              .forEach(
+                modal =>
+                  closeModal(
+                    modal.id
+                  )
+              );
+
+          }
+
+        }
+      );
+
+
+    document
+      .getElementById(
+        "resetCdmsSearchBtn"
+      )
+      .addEventListener(
+        "click",
+        () => {
+
+          [
+            "cdmsKeyword",
+            "cdmsName",
+            "cdmsDegree",
+            "cdmsArea"
+          ]
+          .forEach(
+            id => {
+
+              document
+                .getElementById(
+                  id
+                )
+                .value =
+                "";
+
+            }
+          );
+
+
+          document
+            .getElementById(
+              "cdmsKeyword"
+            )
+            .focus();
+
+        }
+      );
+
+
+    function researcherSearchUrl(
+      query
+    ) {
+
+      const slug =
+        query
+          .toLowerCase()
+          .normalize(
+            "NFD"
+          )
+          .replace(
+            /[\u0300-\u036f]/g,
+            ""
+          )
+          .replace(
+            /[^a-z0-9]+/g,
+            "-"
+          )
+          .replace(
+            /^-+|-+$/g,
+            ""
+          );
+
+
+      return (
+        "https://researchers.westernsydney.edu.au/en/searchAll/index/"
+        +
+        encodeURIComponent(
+          slug
+        )
+      );
+
+    }
+
+
+    function runCdmsSearch() {
+
+      const keyword =
+        document
+          .getElementById(
+            "cdmsKeyword"
+          )
+          .value
+          .trim();
+
+
+      const name =
+        document
+          .getElementById(
+            "cdmsName"
+          )
+          .value
+          .trim();
+
+
+      const degree =
+        document
+          .getElementById(
+            "cdmsDegree"
+          )
+          .value;
+
+
+      const area =
+        document
+          .getElementById(
+            "cdmsArea"
+          )
+          .value;
+
+
+      if (
+        name
+      ) {
+
+        const direct =
+          researcherLinks[
+            name.toLowerCase()
+          ];
+
+
+        if (
+          direct
+        ) {
+
+          window.open(
+            direct,
+            "_blank",
+            "noopener,noreferrer"
+          );
+
+
+          return;
+
+        }
+
+      }
+
+
+      if (
+        name
+        ||
+        keyword
+        ||
+        area
+      ) {
+
+        const query =
+          [
+            name,
+            keyword,
+            area
+          ]
+          .filter(
+            Boolean
+          )
+          .join(
+            " "
+          );
+
+
+        window.open(
+          researcherSearchUrl(
+            query
+          ),
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+
+        return;
+
+      }
+
+
+      if (
+        degree
+        &&
+        degreeLinks[
+          degree
+        ]
+      ) {
+
+        window.open(
+          degreeLinks[
+            degree
+          ],
+          "_blank",
+          "noopener,noreferrer"
+        );
+
+
+        return;
+
+      }
+
+
+      window.open(
+        "https://www.westernsydney.edu.au/schools/socdms/research",
+        "_blank",
+        "noopener,noreferrer"
+      );
+
+    }
+
+
+    document
+      .getElementById(
+        "runCdmsSearchBtn"
+      )
+      .addEventListener(
+        "click",
+        runCdmsSearch
+      );
+
+
+    [
+      "cdmsKeyword",
+      "cdmsName"
+    ]
+    .forEach(
+      id => {
+
+        document
+          .getElementById(
+            id
+          )
+          .addEventListener(
+            "keydown",
+            event => {
+
+              if (
+                event.key ===
+                "Enter"
+              ) {
+
+                runCdmsSearch();
+
+              }
+
+            }
+          );
+
+      }
+    );
+
+
+    /* =====================================================
+       SUBTLE SCROLL ANIMATION
+       ===================================================== */
+
+    const observer =
+      "IntersectionObserver" in window
+      ?
+      new IntersectionObserver(
+        entries => {
+
+          entries.forEach(
+            entry => {
+
+              if (
+                entry.isIntersecting
+              ) {
+
+                entry
+                  .target
+                  .classList
+                  .add(
+                    "is-visible"
+                  );
+
+
+                observer.unobserve(
+                  entry.target
+                );
+
+              }
+
+            }
+          );
+
+        },
+        {
+          threshold:
+            0.12
+        }
+      )
+      :
+      null;
+
+
+    document
+      .querySelectorAll(
+        ".reveal"
+      )
+      .forEach(
+        element => {
+
+          if (
+            observer
+          ) {
+
+            observer.observe(
+              element
+            );
+
+          }
+          else {
+
+            element.classList.add(
+              "is-visible"
+            );
+
+          }
+
+        }
+      );
+
+
+    /* INITIALISE */
+
+    updateSupervisorOptions();
+
+  </script>
 
 </body>
+
 </html>

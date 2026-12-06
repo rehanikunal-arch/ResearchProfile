@@ -1,0 +1,145 @@
+[
+  {
+    "file": "01_hero_cdms_campus.jpg",
+    "source_box": [
+      598,
+      54,
+      1024,
+      242
+    ],
+    "saved_size": [
+      852,
+      376
+    ]
+  },
+  {
+    "file": "02_why_research_world_class_expertise.jpg",
+    "source_box": [
+      418,
+      305,
+      500,
+      449
+    ],
+    "saved_size": [
+      328,
+      576
+    ]
+  },
+  {
+    "file": "03_why_research_real_world_impact.jpg",
+    "source_box": [
+      640,
+      305,
+      752,
+      449
+    ],
+    "saved_size": [
+      448,
+      576
+    ]
+  },
+  {
+    "file": "04_why_research_supportive_community.jpg",
+    "source_box": [
+      910,
+      305,
+      1010,
+      449
+    ],
+    "saved_size": [
+      400,
+      576
+    ]
+  },
+  {
+    "file": "05_pathway_mictres_banner.jpg",
+    "source_box": [
+      254,
+      539,
+      500,
+      593
+    ],
+    "saved_size": [
+      492,
+      108
+    ]
+  },
+  {
+    "file": "06_pathway_maires_banner.jpg",
+    "source_box": [
+      510,
+      539,
+      756,
+      593
+    ],
+    "saved_size": [
+      492,
+      108
+    ]
+  },
+  {
+    "file": "07_pathway_mres_banner.jpg",
+    "source_box": [
+      768,
+      539,
+      1012,
+      593
+    ],
+    "saved_size": [
+      488,
+      108
+    ]
+  },
+  {
+    "file": "08_find_supervisor_banner.jpg",
+    "source_box": [
+      648,
+      761,
+      1014,
+      910
+    ],
+    "saved_size": [
+      732,
+      298
+    ]
+  },
+  {
+    "file": "09_phd_researcher_placeholder_01.jpg",
+    "source_box": [
+      267,
+      1334,
+      340,
+      1403
+    ],
+    "saved_size": [
+      292,
+      276
+    ]
+  },
+  {
+    "file": "10_phd_researcher_placeholder_02.jpg",
+    "source_box": [
+      534,
+      1334,
+      599,
+      1403
+    ],
+    "saved_size": [
+      260,
+      276
+    ]
+  },
+  {
+    "file": "11_phd_researcher_placeholder_03.jpg",
+    "source_box": [
+      798,
+      1334,
+      858,
+      1403
+    ],
+    "saved_size": [
+      240,
+      276
+    ]
+  }
+]

@@ -243,11 +243,11 @@
 
           <div class="field-group">
 
-            <label for="courseFilter">
+            <label for="degreeFilter">
               Browse by Research Degree
             </label>
 
-            <select id="courseFilter">
+            <select id="degreeFilter">
 
               <option value="">
                 Any research degree
@@ -495,7 +495,7 @@
 
             <div class="pathway-content">
 
-              <span class="course-code">
+              <span class="program-code">
                 MICTres
               </span>
 
@@ -536,8 +536,8 @@
 
 
               <button
-                class="btn btn-maroon course-more"
-                data-course="mictres"
+                class="btn btn-maroon program-more"
+                data-program="mictres"
                 type="button"
               >
                 Learn more
@@ -560,7 +560,7 @@
 
             <div class="pathway-content">
 
-              <span class="course-code">
+              <span class="program-code">
                 MAIres
               </span>
 
@@ -600,8 +600,8 @@
 
 
               <button
-                class="btn btn-maroon course-more"
-                data-course="maires"
+                class="btn btn-maroon program-more"
+                data-program="maires"
                 type="button"
               >
                 Learn more
@@ -624,7 +624,7 @@
 
             <div class="pathway-content">
 
-              <span class="course-code">
+              <span class="program-code">
                 MRes
               </span>
 
@@ -664,8 +664,8 @@
 
 
               <button
-                class="btn btn-maroon course-more"
-                data-course="mres"
+                class="btn btn-maroon program-more"
+                data-program="mres"
                 type="button"
               >
                 Learn more
@@ -1423,13 +1423,13 @@
 
   <div
     class="modal"
-    id="courseModal"
+    id="programModal"
     aria-hidden="true"
   >
 
     <div
       class="modal-backdrop"
-      data-close="courseModal"
+      data-close="programModal"
     ></div>
 
 
@@ -1437,13 +1437,13 @@
       class="modal-panel"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="courseModalTitle"
+      aria-labelledby="programModalTitle"
     >
 
       <button
         class="modal-close"
         type="button"
-        data-close="courseModal"
+        data-close="programModal"
         aria-label="Close"
       >
         ×
@@ -1454,16 +1454,16 @@
         Research pathway
       </p>
 
-      <h2 id="courseModalTitle"></h2>
+      <h2 id="programModalTitle"></h2>
 
-      <p id="courseModalSummary"></p>
+      <p id="programModalSummary"></p>
 
-      <ul id="courseModalList"></ul>
+      <ul id="programModalList"></ul>
 
 
       <a
         class="btn btn-maroon full"
-        id="courseModalLink"
+        id="programModalLink"
         href="#"
         target="_blank"
         rel="noopener noreferrer"
@@ -2922,10 +2922,10 @@
 
 
     /* =====================================================
-       COURSE MODAL DATA
+       PROGRAM MODAL DATA
        ===================================================== */
 
-    const courses = {
+    const programs = {
 
 
       mictres: {
@@ -3075,9 +3075,9 @@
       );
 
 
-    const courseFilter =
+    const degreeFilter =
       document.getElementById(
-        "courseFilter"
+        "degreeFilter"
       );
 
 
@@ -3087,12 +3087,12 @@
       );
 
 
-    function courseMatch(
+    function degreeMatch(
       supervisor,
-      course
+      degree
     ) {
 
-      if (!course) {
+      if (!degree) {
         return true;
       }
 
@@ -3105,7 +3105,7 @@
               x
                 .toLowerCase()
                 .startsWith(
-                  course.toLowerCase() + ":"
+                  degree.toLowerCase() + ":"
                 )
           );
 
@@ -3139,8 +3139,8 @@
         areaFilter.value;
 
 
-      const course =
-        courseFilter.value;
+      const program =
+        degreeFilter.value;
 
 
       const previous =
@@ -3167,9 +3167,9 @@
                 )
               )
               &&
-              courseMatch(
+              degreeMatch(
                 supervisor,
-                course
+                degree
               )
           )
           .sort(
@@ -3234,7 +3234,7 @@
       const bits =
         [
           area,
-          course
+          degree
         ]
         .filter(
           Boolean
@@ -3609,7 +3609,7 @@
       );
 
 
-    courseFilter
+    degreeFilter
       .addEventListener(
         "change",
         updateSupervisorOptions
@@ -3628,7 +3628,7 @@
             "";
 
 
-          courseFilter.value =
+          degreeFilter.value =
             "";
 
 
@@ -3704,7 +3704,7 @@
                   button.dataset.area;
 
 
-                courseFilter.value =
+                degreeFilter.value =
                   "";
 
 
@@ -3738,12 +3738,12 @@
 
 
     /* =====================================================
-       COURSE MODALS
+       PROGRAM MODALS
        ===================================================== */
 
     document
       .querySelectorAll(
-        ".course-more"
+        ".program-more"
       )
       .forEach(
         button => {
@@ -3753,31 +3753,31 @@
               "click",
               () => {
 
-                const course =
-                  courses[
-                    button.dataset.course
+                const program =
+                  programs[
+                    button.dataset.program
                   ];
 
 
                 document
                   .getElementById(
-                    "courseModalTitle"
+                    "programModalTitle"
                   )
                   .textContent =
-                  course.title;
+                  program.title;
 
 
                 document
                   .getElementById(
-                    "courseModalSummary"
+                    "programModalSummary"
                   )
                   .textContent =
-                  course.summary;
+                  program.summary;
 
 
                 const list =
                   document.getElementById(
-                    "courseModalList"
+                    "programModalList"
                   );
 
 
@@ -3810,14 +3810,14 @@
 
                 document
                   .getElementById(
-                    "courseModalLink"
+                    "programModalLink"
                   )
                   .href =
-                  course.link;
+                  program.link;
 
 
                 openModal(
-                  "courseModal"
+                  "programModal"
                 );
 
               }

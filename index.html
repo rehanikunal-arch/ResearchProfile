@@ -1,6 +1,5 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
   <meta charset="UTF-8">
 
@@ -16,7 +15,7 @@
 
   <meta
     name="theme-color"
-    content="#990033"
+    content="#8f0033"
   >
 
   <title>
@@ -34,26 +33,25 @@
 
   <a
     class="skip-link"
-    href="#main-content"
+    href="#main"
   >
     Skip to main content
   </a>
 
 
   <!-- =====================================================
-       HEADER
+       TOP HEADER
        ===================================================== -->
 
-  <header class="site-header">
+  <header class="topbar">
 
-    <div class="header-inner">
+    <div class="topbar-inner">
 
       <a
         class="brand"
         href="https://www.westernsydney.edu.au/schools/socdms"
         target="_blank"
         rel="noopener noreferrer"
-        aria-label="Western Sydney University CDMS"
       >
 
         <span
@@ -78,10 +76,8 @@
       </a>
 
 
-      <!-- Only the three top navigation items requested -->
-
       <nav
-        class="top-nav"
+        class="topnav"
         aria-label="Primary navigation"
       >
 
@@ -102,7 +98,7 @@
         </a>
 
         <a
-          class="nav-emphasis"
+          class="topnav-primary"
           href="https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research"
           target="_blank"
           rel="noopener noreferrer"
@@ -118,297 +114,283 @@
 
 
   <!-- =====================================================
-       HERO
+       PAGE GRID
        ===================================================== -->
 
-  <section
-    class="hero"
-    aria-labelledby="page-title"
-  >
-
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-
-      <p class="eyebrow">
-        School of Computer, Data and Mathematical Sciences
-      </p>
-
-      <h1 id="page-title">
-        CDMS HDR Hub
-      </h1>
-
-      <p class="hero-definition">
-        <strong>
-          Higher Degree Research (HDR)
-        </strong>
-        means a research master’s or PhD.
-      </p>
-
-      <p class="hero-intro">
-        Explore research pathways, find potential supervisors
-        and understand the steps towards a research degree at CDMS.
-      </p>
-
-      <div class="hero-actions">
-
-        <a
-          class="button button-primary"
-          href="#pathways"
-        >
-          Explore research pathways
-        </a>
-
-        <a
-          class="button button-ghost"
-          href="#find-supervisor"
-        >
-          Find a supervisor
-        </a>
-
-      </div>
-
-    </div>
-
-  </section>
-
-
-  <!-- =====================================================
-       MAIN PAGE
-       ===================================================== -->
-
-  <div
-    class="page-shell"
-    id="main-content"
-  >
+  <div class="site-grid">
 
 
     <!-- ===================================================
-         SUPERVISOR FINDER
-
-         Desktop:
-         Sticky left panel.
-
-         Mobile:
-         Moves below Research Pathways automatically.
+         LEFT SUPERVISOR PANEL
          =================================================== -->
 
     <aside
-      class="finder-panel glass-card reveal"
+      class="sidebar"
       id="find-supervisor"
-      aria-labelledby="finder-title"
     >
 
-      <div class="finder-heading">
-
-        <span
-          class="section-icon"
-          aria-hidden="true"
-        >
-          ⌕
-        </span>
-
-        <div>
-
-          <p class="eyebrow eyebrow-dark">
-            Supervisor discovery
-          </p>
-
-          <h2 id="finder-title">
-            Find a Supervisor
-          </h2>
-
-        </div>
-
-      </div>
+      <div class="sidebar-inner">
 
 
-      <p class="finder-intro">
-        Explore CDMS supervisors by name, broad research area
-        or research course.
-      </p>
+        <div class="sidebar-heading">
 
+          <span
+            class="sidebar-icon"
+            aria-hidden="true"
+          >
 
-      <!-- SELECT SUPERVISOR -->
+            <svg viewBox="0 0 24 24">
 
-      <div class="field-group">
+              <circle
+                cx="8"
+                cy="8"
+                r="3"
+              ></circle>
 
-        <label for="supervisorSelect">
-          Select a Supervisor
-        </label>
+              <path
+                d="M2.8 18c.7-3.2 2.5-4.8 5.2-4.8 2.2 0 3.8 1 4.7 2.8"
+              ></path>
 
-        <select id="supervisorSelect">
+              <circle
+                cx="17"
+                cy="15"
+                r="3"
+              ></circle>
 
-          <option value="">
-            Select a Supervisor
-          </option>
+              <path
+                d="m19.2 17.2 2.2 2.2"
+              ></path>
 
-        </select>
+            </svg>
 
-      </div>
-
-
-      <!-- AREA FILTER -->
-
-      <div class="field-group">
-
-        <label for="areaFilter">
-          Browse by Research Area
-        </label>
-
-        <select id="areaFilter">
-
-          <option value="">
-            Any research area
-          </option>
-
-          <option value="Artificial Intelligence">
-            Artificial Intelligence
-          </option>
-
-          <option value="Data Science & Analytics">
-            Data Science &amp; Analytics
-          </option>
-
-          <option value="Statistics & Mathematical Sciences">
-            Statistics &amp; Mathematical Sciences
-          </option>
-
-          <option value="Computing Systems">
-            Computing Systems
-          </option>
-
-          <option value="Cybersecurity & Privacy">
-            Cybersecurity &amp; Privacy
-          </option>
-
-          <option value="Digital Health">
-            Digital Health
-          </option>
-
-          <option value="Information Systems & ICT">
-            Information Systems &amp; ICT
-          </option>
-
-        </select>
-
-      </div>
-
-
-      <!-- COURSE FILTER -->
-
-      <div class="field-group">
-
-        <label for="courseFilter">
-          Browse by Course
-        </label>
-
-        <select id="courseFilter">
-
-          <option value="">
-            Any research course
-          </option>
-
-          <option value="MICTres">
-            Master of Information and Communications Technology (Research)
-          </option>
-
-          <option value="MAIres">
-            Master of Artificial Intelligence (Research)
-          </option>
-
-          <option value="MPhil">
-            Master of Philosophy
-          </option>
-
-          <option value="MRes">
-            Master of Research
-          </option>
-
-          <option value="PhD">
-            Doctor of Philosophy (PhD)
-          </option>
-
-        </select>
-
-      </div>
-
-
-      <div class="filter-status-row">
-
-        <span
-          id="filterStatus"
-          aria-live="polite"
-        >
-          Showing all supervisors
-        </span>
-
-        <button
-          class="text-button"
-          id="clearFiltersBtn"
-          type="button"
-        >
-          Clear filters
-        </button>
-
-      </div>
-
-
-      <!-- GENERIC ADMIN CONTACT -->
-
-      <div class="finder-admin-card">
-
-        <div
-          class="admin-icon"
-          aria-hidden="true"
-        >
-          ✉
-        </div>
-
-        <div>
-
-          <strong>
-            HDR Admin Contact
-          </strong>
-
-          <p>
-            General questions about research applications,
-            administration and candidature.
-          </p>
-
-          <span class="contact-coming-soon">
-            Contact details coming soon
           </span>
 
+
+          <div>
+
+            <h2>
+              Find a Supervisor
+            </h2>
+
+            <p>
+              Explore CDMS supervisors and find the right fit
+              for your research journey.
+            </p>
+
+          </div>
+
         </div>
 
-      </div>
+
+        <div class="filter-stack">
 
 
-      <!-- SEARCH CDMS MOVED LOWER -->
+          <!-- SUPERVISOR -->
 
-      <div class="sidebar-search-block">
+          <div class="field-group">
 
-        <p class="eyebrow eyebrow-dark">
-          Explore more
-        </p>
+            <label for="supervisorSelect">
+              Select a Supervisor
+            </label>
 
-        <h3>
-          Search CDMS
-        </h3>
+            <select id="supervisorSelect">
 
-        <p>
-          Search people, research topics, research degrees
-          and CDMS research pages.
-        </p>
+              <option value="">
+                Select a Supervisor
+              </option>
 
-        <button
-          class="button button-secondary button-full"
-          id="openCdmsSearchBtn"
-          type="button"
-        >
-          Search CDMS
-        </button>
+            </select>
+
+          </div>
+
+
+          <!-- AREA -->
+
+          <div class="field-group">
+
+            <label for="areaFilter">
+              Browse by Research Area
+            </label>
+
+            <select id="areaFilter">
+
+              <option value="">
+                Any research area
+              </option>
+
+              <option value="Artificial Intelligence">
+                Artificial Intelligence
+              </option>
+
+              <option value="Data Science & Analytics">
+                Data Science &amp; Analytics
+              </option>
+
+              <option value="Statistics & Mathematical Sciences">
+                Statistics &amp; Mathematical Sciences
+              </option>
+
+              <option value="Computing Systems">
+                Computing Systems
+              </option>
+
+              <option value="Cybersecurity & Privacy">
+                Cybersecurity &amp; Privacy
+              </option>
+
+              <option value="Digital Health">
+                Digital Health
+              </option>
+
+              <option value="Information Systems & ICT">
+                Information Systems &amp; ICT
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- COURSE -->
+
+          <div class="field-group">
+
+            <label for="courseFilter">
+              Browse by Course
+            </label>
+
+            <select id="courseFilter">
+
+              <option value="">
+                Any research course
+              </option>
+
+              <option value="MICTres">
+                Master of Information and Communications Technology (Research)
+              </option>
+
+              <option value="MAIres">
+                Master of Artificial Intelligence (Research)
+              </option>
+
+              <option value="MPhil">
+                Master of Philosophy
+              </option>
+
+              <option value="MRes">
+                Master of Research
+              </option>
+
+              <option value="PhD">
+                Doctor of Philosophy (PhD)
+              </option>
+
+            </select>
+
+          </div>
+
+        </div>
+
+
+        <div class="filter-summary">
+
+          <span
+            id="filterStatus"
+            aria-live="polite"
+          >
+            Showing all supervisors
+          </span>
+
+          <button
+            id="clearFiltersBtn"
+            type="button"
+          >
+            Clear
+          </button>
+
+        </div>
+
+
+        <div class="sidebar-rule"></div>
+
+
+        <!-- SEARCH CDMS -->
+
+        <div class="sidebar-search">
+
+          <div class="sidebar-search-title">
+
+            <svg
+              viewBox="0 0 24 24"
+              aria-hidden="true"
+            >
+
+              <circle
+                cx="11"
+                cy="11"
+                r="6"
+              ></circle>
+
+              <path
+                d="m16 16 4 4"
+              ></path>
+
+            </svg>
+
+            <h3>
+              Search CDMS
+            </h3>
+
+          </div>
+
+
+          <p>
+            Search people, research topics, degrees
+            and CDMS research pages.
+          </p>
+
+
+          <button
+            class="search-launch"
+            id="openCdmsSearchBtn"
+            type="button"
+          >
+            Search CDMS
+          </button>
+
+        </div>
+
+
+        <!-- ADMIN -->
+
+        <div class="sidebar-admin">
+
+          <div
+            class="admin-icon"
+            aria-hidden="true"
+          >
+            ✉
+          </div>
+
+          <div>
+
+            <strong>
+              HDR Admin Contact
+            </strong>
+
+            <p>
+              General Higher Degree Research enquiries,
+              applications and administration.
+            </p>
+
+            <span>
+              Contact details coming soon
+            </span>
+
+          </div>
+
+        </div>
+
 
       </div>
 
@@ -416,768 +398,904 @@
 
 
     <!-- ===================================================
-         WHY RESEARCH HERE
+         MAIN
          =================================================== -->
 
-    <section
-      class="why-section content-section reveal"
-      id="why-research-here"
-      aria-labelledby="why-title"
+    <main
+      class="main"
+      id="main"
     >
 
-      <div class="section-heading">
 
-        <div>
+      <!-- =================================================
+           HERO
+           ================================================= -->
 
-          <p class="eyebrow eyebrow-dark">
-            Research at CDMS
+      <section class="hero">
+
+        <div class="hero-content">
+
+          <p class="eyebrow light">
+            School of Computer, Data and Mathematical Sciences
           </p>
 
-          <h2 id="why-title">
-            Why research here?
-          </h2>
+          <h1>
+            CDMS HDR Hub
+          </h1>
+
+          <p class="hero-definition">
+
+            <strong>
+              Higher Degree Research (HDR)
+            </strong>
+
+            means a research Master’s or PhD.
+
+          </p>
+
+          <p class="hero-copy">
+            Explore research pathways, potential supervisors
+            and the steps towards starting research at CDMS.
+          </p>
+
+
+          <div class="hero-actions">
+
+            <a
+              class="btn btn-light"
+              href="#pathways"
+            >
+              Explore pathways
+            </a>
+
+            <a
+              class="btn btn-outline-light"
+              href="#find-supervisor"
+            >
+              Find a supervisor
+            </a>
+
+          </div>
 
         </div>
 
-        <p>
-          Join a research community working across computing,
-          data and mathematical sciences, with opportunities
-          to address real-world problems and build advanced
-          research capability.
-        </p>
+      </section>
 
-      </div>
 
+      <!-- =================================================
+           WHY RESEARCH HERE
+           ================================================= -->
 
-      <div class="why-grid">
+      <section
+        class="section"
+        id="why-research"
+      >
 
-
-        <article class="visual-card">
-
-          <img
-            src="images/cdms-hdr-hub/02_why_research_world_class_expertise.jpg"
-            alt=""
-            loading="lazy"
-          >
-
-          <div class="visual-card-content">
-
-            <span
-              class="mini-icon"
-              aria-hidden="true"
-            >
-              ✦
-            </span>
-
-            <h3>
-              World-class expertise
-            </h3>
-
-            <p>
-              Work with researchers across computing,
-              data, mathematics and related disciplines.
-            </p>
-
-          </div>
-
-        </article>
-
-
-        <article class="visual-card">
-
-          <img
-            src="images/cdms-hdr-hub/03_why_research_real_world_impact.jpg"
-            alt=""
-            loading="lazy"
-          >
-
-          <div class="visual-card-content">
-
-            <span
-              class="mini-icon"
-              aria-hidden="true"
-            >
-              ↗
-            </span>
-
-            <h3>
-              Real-world impact
-            </h3>
-
-            <p>
-              Develop research with relevance to industry,
-              health, technology and society.
-            </p>
-
-          </div>
-
-        </article>
-
-
-        <article class="visual-card">
-
-          <img
-            src="images/cdms-hdr-hub/04_why_research_supportive_community.jpg"
-            alt=""
-            loading="lazy"
-          >
-
-          <div class="visual-card-content">
-
-            <span
-              class="mini-icon"
-              aria-hidden="true"
-            >
-              ◎
-            </span>
-
-            <h3>
-              A supportive research community
-            </h3>
-
-            <p>
-              Build your research skills within
-              a collaborative academic environment.
-            </p>
-
-          </div>
-
-        </article>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ===================================================
-         RESEARCH PATHWAYS
-         =================================================== -->
-
-    <section
-      class="pathways-section content-section reveal"
-      id="pathways"
-      aria-labelledby="pathways-title"
-    >
-
-      <div class="section-heading">
-
-        <div>
-
-          <p class="eyebrow eyebrow-dark">
-            Choose your pathway
-          </p>
-
-          <h2 id="pathways-title">
-            Research Pathways
-          </h2>
-
-        </div>
-
-        <p>
-          Compare the key research pathways at a glance.
-          Detailed course information is one tap away.
-        </p>
-
-      </div>
-
-
-      <div class="pathway-grid">
-
-
-        <!-- MICTRES -->
-
-        <article class="pathway-card">
-
-          <img
-            src="images/cdms-hdr-hub/05_pathway_mictres_banner.jpg"
-            alt=""
-            loading="lazy"
-          >
-
-          <div class="pathway-body">
-
-            <span class="course-shortname">
-              Short name: MICTres
-            </span>
-
-            <h3>
-              Master of Information and Communications Technology (Research)
-            </h3>
-
-            <div class="course-facts">
-
-              <div>
-                <span>
-                  Duration
-                </span>
-
-                <strong>
-                  2.5 years full-time
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Mode
-                </span>
-
-                <strong>
-                  Research-focused
-                </strong>
-              </div>
-
-            </div>
-
-            <button
-              class="button button-primary button-full course-more"
-              type="button"
-              data-course="mictres"
-            >
-              Learn more
-            </button>
-
-          </div>
-
-        </article>
-
-
-        <!-- MAIRES -->
-
-        <article class="pathway-card">
-
-          <img
-            src="images/cdms-hdr-hub/06_pathway_maires_banner.jpg"
-            alt=""
-            loading="lazy"
-          >
-
-          <div class="pathway-body">
-
-            <span class="course-shortname">
-              Short name: MAIres
-            </span>
-
-            <h3>
-              Master of Artificial Intelligence (Research)
-            </h3>
-
-            <div class="course-facts">
-
-              <div>
-                <span>
-                  Duration
-                </span>
-
-                <strong>
-                  2.5 years full-time
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Mode
-                </span>
-
-                <strong>
-                  Research-focused
-                </strong>
-              </div>
-
-            </div>
-
-            <button
-              class="button button-primary button-full course-more"
-              type="button"
-              data-course="maires"
-            >
-              Learn more
-            </button>
-
-          </div>
-
-        </article>
-
-
-        <!-- MRES -->
-
-        <article class="pathway-card">
-
-          <img
-            src="images/cdms-hdr-hub/07_pathway_mres_banner.jpg"
-            alt=""
-            loading="lazy"
-          >
-
-          <div class="pathway-body">
-
-            <span class="course-shortname">
-              Short name: MRes
-            </span>
-
-            <h3>
-              Master of Research
-            </h3>
-
-            <div class="course-facts">
-
-              <div>
-                <span>
-                  Duration
-                </span>
-
-                <strong>
-                  See official course page
-                </strong>
-              </div>
-
-              <div>
-                <span>
-                  Mode
-                </span>
-
-                <strong>
-                  Research training + project
-                </strong>
-              </div>
-
-            </div>
-
-            <button
-              class="button button-primary button-full course-more"
-              type="button"
-              data-course="mres"
-            >
-              Learn more
-            </button>
-
-          </div>
-
-        </article>
-
-
-      </div>
-
-    </section>
-
-
-    <!-- ===================================================
-         HOW TO APPLY
-         =================================================== -->
-
-    <section
-      class="apply-section content-section reveal"
-      id="how-to-apply"
-      aria-labelledby="apply-title"
-    >
-
-      <div class="section-heading">
-
-        <div>
-
-          <p class="eyebrow eyebrow-dark">
-            Application pathway
-          </p>
-
-          <h2 id="apply-title">
-            How do I apply, and when?
-          </h2>
-
-        </div>
-
-        <p>
-          A simple four-step guide. Always confirm the current
-          course requirements, intake periods and deadlines on
-          official Western Sydney University pages.
-        </p>
-
-      </div>
-
-
-      <ol class="timeline">
-
-
-        <li>
-
-          <span class="timeline-number">
-            1
-          </span>
+        <div class="section-title-row">
 
           <div>
+
+            <p class="eyebrow">
+              Research at CDMS
+            </p>
+
+            <h2>
+              Why research here
+            </h2>
+
+          </div>
+
+
+          <p>
+            Join a collaborative research community across
+            computing, data and mathematical sciences, with
+            opportunities to address real-world problems and
+            build advanced research capability.
+          </p>
+
+        </div>
+
+
+        <div class="why-grid">
+
+
+          <article class="why-card">
+
+            <img
+              src="images/cdms-hdr-hub/02_why_research_world_class_expertise.jpg"
+              alt=""
+              loading="lazy"
+            >
+
+            <div class="why-card-body">
+
+              <span class="line-icon">
+                ✦
+              </span>
+
+              <h3>
+                World-class expertise
+              </h3>
+
+              <p>
+                Work with researchers across computing,
+                data, mathematics and related disciplines.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article class="why-card">
+
+            <img
+              src="images/cdms-hdr-hub/03_why_research_real_world_impact.jpg"
+              alt=""
+              loading="lazy"
+            >
+
+            <div class="why-card-body">
+
+              <span class="line-icon">
+                ↗
+              </span>
+
+              <h3>
+                Real-world impact
+              </h3>
+
+              <p>
+                Develop research with relevance to industry,
+                health, technology and society.
+              </p>
+
+            </div>
+
+          </article>
+
+
+          <article class="why-card">
+
+            <img
+              src="images/cdms-hdr-hub/04_why_research_supportive_community.jpg"
+              alt=""
+              loading="lazy"
+            >
+
+            <div class="why-card-body">
+
+              <span class="line-icon">
+                ◎
+              </span>
+
+              <h3>
+                A supportive research community
+              </h3>
+
+              <p>
+                Build your research skills within a
+                collaborative academic environment.
+              </p>
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+      <!-- =================================================
+           PATHWAYS
+           ================================================= -->
+
+      <section
+        class="section"
+        id="pathways"
+      >
+
+        <div class="section-title-row compact">
+
+          <div>
+
+            <p class="eyebrow">
+              Choose your pathway
+            </p>
+
+            <h2>
+              Research Pathways
+            </h2>
+
+          </div>
+
+
+          <p>
+            Choose the research pathway that best aligns
+            with your goals and background.
+          </p>
+
+        </div>
+
+
+        <div class="pathway-grid">
+
+
+          <!-- MICTRES -->
+
+          <article class="pathway-card">
+
+            <img
+              src="images/cdms-hdr-hub/05_pathway_mictres_banner.jpg"
+              alt=""
+              loading="lazy"
+            >
+
+            <div class="pathway-content">
+
+              <span class="course-code">
+                MICTres
+              </span>
+
+              <h3>
+                Master of Information and Communications Technology
+                (Research)
+              </h3>
+
+
+              <div class="facts">
+
+                <div>
+
+                  <span>
+                    Duration
+                  </span>
+
+                  <strong>
+                    2.5 years full-time
+                  </strong>
+
+                </div>
+
+
+                <div>
+
+                  <span>
+                    Mode
+                  </span>
+
+                  <strong>
+                    Research-focused
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <button
+                class="btn btn-maroon course-more"
+                data-course="mictres"
+                type="button"
+              >
+                Learn more
+              </button>
+
+            </div>
+
+          </article>
+
+
+          <!-- MAIRES -->
+
+          <article class="pathway-card">
+
+            <img
+              src="images/cdms-hdr-hub/06_pathway_maires_banner.jpg"
+              alt=""
+              loading="lazy"
+            >
+
+            <div class="pathway-content">
+
+              <span class="course-code">
+                MAIres
+              </span>
+
+              <h3>
+                Master of Artificial Intelligence (Research)
+              </h3>
+
+
+              <div class="facts">
+
+                <div>
+
+                  <span>
+                    Duration
+                  </span>
+
+                  <strong>
+                    2.5 years full-time
+                  </strong>
+
+                </div>
+
+
+                <div>
+
+                  <span>
+                    Mode
+                  </span>
+
+                  <strong>
+                    Research-focused
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <button
+                class="btn btn-maroon course-more"
+                data-course="maires"
+                type="button"
+              >
+                Learn more
+              </button>
+
+            </div>
+
+          </article>
+
+
+          <!-- MRES -->
+
+          <article class="pathway-card">
+
+            <img
+              src="images/cdms-hdr-hub/07_pathway_mres_banner.jpg"
+              alt=""
+              loading="lazy"
+            >
+
+            <div class="pathway-content">
+
+              <span class="course-code">
+                MRes
+              </span>
+
+              <h3>
+                Master of Research
+              </h3>
+
+
+              <div class="facts">
+
+                <div>
+
+                  <span>
+                    Duration
+                  </span>
+
+                  <strong>
+                    See official course page
+                  </strong>
+
+                </div>
+
+
+                <div>
+
+                  <span>
+                    Mode
+                  </span>
+
+                  <strong>
+                    Research training + project
+                  </strong>
+
+                </div>
+
+              </div>
+
+
+              <button
+                class="btn btn-maroon course-more"
+                data-course="mres"
+                type="button"
+              >
+                Learn more
+              </button>
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+      <!-- =================================================
+           SUPERVISOR CALLOUT
+           ================================================= -->
+
+      <section class="supervisor-callout">
+
+
+        <div class="supervisor-callout-copy">
+
+          <p class="eyebrow">
+            Supervisor discovery
+          </p>
+
+          <h2>
+            Find the right supervisor
+          </h2>
+
+          <p>
+            A strong research journey starts with the right
+            supervisor. Explore CDMS supervisors by name,
+            broad research area or course availability.
+          </p>
+
+          <button
+            id="jumpToFinderBtn"
+            class="btn btn-maroon"
+            type="button"
+          >
+            Find a Supervisor
+          </button>
+
+        </div>
+
+
+        <img
+          src="images/cdms-hdr-hub/08_find_supervisor_banner.jpg"
+          alt=""
+          loading="lazy"
+        >
+
+
+      </section>
+
+
+      <!-- =================================================
+           HOW TO APPLY
+           ================================================= -->
+
+      <section
+        class="section"
+        id="how-to-apply"
+      >
+
+        <div class="section-title-row compact">
+
+          <div>
+
+            <p class="eyebrow">
+              Application pathway
+            </p>
+
+            <h2>
+              How do I apply, and when?
+            </h2>
+
+          </div>
+
+
+          <p>
+            A simple four-step guide. Always confirm the
+            current course requirements, intake periods and
+            deadlines on official Western Sydney University pages.
+          </p>
+
+        </div>
+
+
+        <ol class="timeline">
+
+
+          <li>
+
+            <span class="step-number">
+              1
+            </span>
+
+            <div class="step-icon">
+              ○
+            </div>
 
             <h3>
               Contact a supervisor
             </h3>
 
             <p>
-              Identify a potential supervisor and discuss your
-              research interests, fit and supervision availability.
+              Discuss your research interests,
+              project fit and supervision availability.
             </p>
 
-          </div>
-
-        </li>
+          </li>
 
 
-        <li>
+          <li>
 
-          <span class="timeline-number">
-            2
-          </span>
+            <span class="step-number">
+              2
+            </span>
 
-          <div>
+            <div class="step-icon">
+              ◇
+            </div>
 
             <h3>
               Prepare a research proposal
             </h3>
 
             <p>
-              Develop a clear research idea or proposal with
-              guidance appropriate to your chosen pathway.
+              Develop a clear research idea or proposal
+              with appropriate guidance.
             </p>
 
-          </div>
-
-        </li>
+          </li>
 
 
-        <li>
+          <li>
 
-          <span class="timeline-number">
-            3
-          </span>
+            <span class="step-number">
+              3
+            </span>
 
-          <div>
+            <div class="step-icon">
+              ▤
+            </div>
 
             <h3>
               Submit your application
             </h3>
 
             <p>
-              Complete the University's research-degree
-              application process and provide the required
-              supporting documents.
+              Apply through the University’s research-degree
+              process with the required documents.
             </p>
 
-          </div>
-
-        </li>
+          </li>
 
 
-        <li>
+          <li>
 
-          <span class="timeline-number">
-            4
-          </span>
+            <span class="step-number">
+              4
+            </span>
 
-          <div>
+            <div class="step-icon">
+              ▣
+            </div>
 
             <h3>
               Check intake dates and deadlines
             </h3>
 
             <p>
-              Confirm the current intake periods, application
-              deadlines and commencement information for your course.
+              Confirm current intake periods,
+              deadlines and commencement information.
             </p>
 
-          </div>
-
-        </li>
+          </li>
 
 
-      </ol>
+        </ol>
 
-
-      <div class="section-actions">
 
         <a
-          class="button button-secondary"
+          class="text-cta"
           href="https://www.westernsydney.edu.au/schools/socdms/research/higher-degree-research"
           target="_blank"
           rel="noopener noreferrer"
         >
-          Official HDR information
+          Open official Higher Degree Research information →
         </a>
 
-      </div>
-
-    </section>
+      </section>
 
 
-    <!-- ===================================================
-         RESEARCH AREAS
-         =================================================== -->
+      <!-- =================================================
+           RESEARCH AREAS
+           ================================================= -->
 
-    <section
-      class="areas-section content-section reveal"
-      id="research-areas"
-      aria-labelledby="areas-title"
-    >
+      <section
+        class="section"
+        id="research-areas"
+      >
 
-      <div class="section-heading">
+        <div class="section-title-row compact">
 
-        <div>
+          <div>
 
-          <p class="eyebrow eyebrow-dark">
-            Explore strengths
+            <p class="eyebrow">
+              Explore strengths
+            </p>
+
+            <h2>
+              Research Areas
+            </h2>
+
+          </div>
+
+          <p>
+            Use these broad areas to narrow the supervisor list.
           </p>
-
-          <h2 id="areas-title">
-            Research Areas
-          </h2>
 
         </div>
 
-        <p>
-          Broad research categories help visitors navigate
-          towards potential supervisors and research opportunities.
-        </p>
 
-      </div>
+        <div class="area-grid">
 
 
-      <div class="area-grid">
+          <button
+            class="area-tile"
+            data-area="Computing Systems"
+            type="button"
+          >
+
+            <span>
+              &lt;/&gt;
+            </span>
+
+            Computing Systems
+
+          </button>
 
 
-        <button
-          class="area-chip"
-          type="button"
-          data-area-jump="Artificial Intelligence"
-        >
-          <span>AI</span>
-          Artificial Intelligence
-        </button>
+          <button
+            class="area-tile"
+            data-area="Data Science & Analytics"
+            type="button"
+          >
+
+            <span>
+              ▥
+            </span>
+
+            Data Science &amp; Analytics
+
+          </button>
 
 
-        <button
-          class="area-chip"
-          type="button"
-          data-area-jump="Data Science & Analytics"
-        >
-          <span>01</span>
-          Data Science &amp; Analytics
-        </button>
+          <button
+            class="area-tile"
+            data-area="Artificial Intelligence"
+            type="button"
+          >
+
+            <span>
+              AI
+            </span>
+
+            Artificial Intelligence
+
+          </button>
 
 
-        <button
-          class="area-chip"
-          type="button"
-          data-area-jump="Statistics & Mathematical Sciences"
-        >
-          <span>Σ</span>
-          Statistics &amp; Mathematical Sciences
-        </button>
+          <button
+            class="area-tile"
+            data-area="Cybersecurity & Privacy"
+            type="button"
+          >
+
+            <span>
+              ◎
+            </span>
+
+            Cybersecurity &amp; Privacy
+
+          </button>
 
 
-        <button
-          class="area-chip"
-          type="button"
-          data-area-jump="Computing Systems"
-        >
-          <span>&lt;/&gt;</span>
-          Computing Systems
-        </button>
+          <button
+            class="area-tile"
+            data-area="Statistics & Mathematical Sciences"
+            type="button"
+          >
+
+            <span>
+              Σ
+            </span>
+
+            Mathematical Sciences
+
+          </button>
 
 
-        <button
-          class="area-chip"
-          type="button"
-          data-area-jump="Cybersecurity & Privacy"
-        >
-          <span>◎</span>
-          Cybersecurity &amp; Privacy
-        </button>
+          <button
+            class="area-tile"
+            data-area="Information Systems & ICT"
+            type="button"
+          >
 
+            <span>
+              ▱
+            </span>
 
-        <button
-          class="area-chip"
-          type="button"
-          data-area-jump="Digital Health"
-        >
-          <span>+</span>
-          Digital Health
-        </button>
+            Information Systems &amp; ICT
 
+          </button>
 
-      </div>
-
-    </section>
-
-
-    <!-- ===================================================
-         PHD RESEARCHERS
-         Kunal-specific content removed
-         =================================================== -->
-
-    <section
-      class="profiles-section content-section reveal"
-      id="phd-researcher-profiles"
-      aria-labelledby="profiles-title"
-    >
-
-      <div class="section-heading">
-
-        <div>
-
-          <p class="eyebrow eyebrow-dark">
-            Research community
-          </p>
-
-          <h2 id="profiles-title">
-            PhD Researcher Profiles
-          </h2>
 
         </div>
 
-        <p>
-          Placeholder cards are shown for the prototype.
-          Approved researcher profiles can be added later.
-        </p>
-
-      </div>
+      </section>
 
 
-      <div class="profiles-grid">
+      <!-- =================================================
+           PHD PROFILES
+           ================================================= -->
 
+      <section
+        class="section"
+        id="phd-profiles"
+      >
 
-        <article class="researcher-card">
-
-          <img
-            src="images/cdms-hdr-hub/09_phd_researcher_placeholder_01.jpg"
-            alt="Placeholder PhD researcher profile"
-            loading="lazy"
-          >
+        <div class="section-title-row compact">
 
           <div>
 
-            <span class="profile-label">
-              PhD Researcher
-            </span>
-
-            <h3>
-              Researcher profile
-            </h3>
-
-            <p>
-              Research area, project summary and profile link
-              will be added here.
+            <p class="eyebrow">
+              Research community
             </p>
 
-            <span class="text-link">
-              Profile coming soon
-            </span>
+            <h2>
+              PhD Researcher Profiles
+            </h2>
 
           </div>
 
-        </article>
+          <p>
+            Prototype cards are shown below.
+            Approved researcher profiles can be added later.
+          </p>
+
+        </div>
 
 
-        <article class="researcher-card">
-
-          <img
-            src="images/cdms-hdr-hub/10_phd_researcher_placeholder_02.jpg"
-            alt="Placeholder PhD researcher profile"
-            loading="lazy"
-          >
-
-          <div>
-
-            <span class="profile-label">
-              PhD Researcher
-            </span>
-
-            <h3>
-              Researcher profile
-            </h3>
-
-            <p>
-              Research area, project summary and profile link
-              will be added here.
-            </p>
-
-            <span class="text-link">
-              Profile coming soon
-            </span>
-
-          </div>
-
-        </article>
+        <div class="profile-grid">
 
 
-        <article class="researcher-card">
+          <article class="profile-card">
 
-          <img
-            src="images/cdms-hdr-hub/11_phd_researcher_placeholder_03.jpg"
-            alt="Placeholder PhD researcher profile"
-            loading="lazy"
-          >
+            <img
+              src="images/cdms-hdr-hub/09_phd_researcher_placeholder_01.jpg"
+              alt="Placeholder PhD researcher profile"
+              loading="lazy"
+            >
 
-          <div>
+            <div>
 
-            <span class="profile-label">
-              PhD Researcher
-            </span>
+              <span>
+                PhD Researcher
+              </span>
 
-            <h3>
-              Researcher profile
-            </h3>
+              <h3>
+                Researcher profile
+              </h3>
 
-            <p>
-              Research area, project summary and profile link
-              will be added here.
-            </p>
+              <p>
+                Research area, project summary and profile
+                link will be added here.
+              </p>
 
-            <span class="text-link">
-              Profile coming soon
-            </span>
+              <strong>
+                Profile coming soon
+              </strong>
 
-          </div>
+            </div>
 
-        </article>
-
-
-      </div>
-
-    </section>
+          </article>
 
 
-    <!-- ===================================================
-         CONTACT
-         =================================================== -->
+          <article class="profile-card">
 
-    <section
-      class="contact-section content-section reveal"
-      id="contact"
-      aria-labelledby="contact-title"
-    >
+            <img
+              src="images/cdms-hdr-hub/10_phd_researcher_placeholder_02.jpg"
+              alt="Placeholder PhD researcher profile"
+              loading="lazy"
+            >
 
-      <div class="section-heading">
+            <div>
 
-        <div>
+              <span>
+                PhD Researcher
+              </span>
 
-          <p class="eyebrow eyebrow-dark">
+              <h3>
+                Researcher profile
+              </h3>
+
+              <p>
+                Research area, project summary and profile
+                link will be added here.
+              </p>
+
+              <strong>
+                Profile coming soon
+              </strong>
+
+            </div>
+
+          </article>
+
+
+          <article class="profile-card">
+
+            <img
+              src="images/cdms-hdr-hub/11_phd_researcher_placeholder_03.jpg"
+              alt="Placeholder PhD researcher profile"
+              loading="lazy"
+            >
+
+            <div>
+
+              <span>
+                PhD Researcher
+              </span>
+
+              <h3>
+                Researcher profile
+              </h3>
+
+              <p>
+                Research area, project summary and profile
+                link will be added here.
+              </p>
+
+              <strong>
+                Profile coming soon
+              </strong>
+
+            </div>
+
+          </article>
+
+
+        </div>
+
+      </section>
+
+
+      <!-- =================================================
+           CONTACT
+           ================================================= -->
+
+      <section
+        class="contact-strip"
+        id="contact"
+      >
+
+
+        <div class="contact-intro">
+
+          <p class="eyebrow light">
             Get in touch
           </p>
 
-          <h2 id="contact-title">
+          <h2>
             Contact
           </h2>
 
+          <p>
+            Use the relevant contact for research supervision,
+            coordination or administration.
+          </p>
+
         </div>
 
-        <p>
-          Use the relevant contact for research supervision,
-          HDR coordination or administration.
-        </p>
 
-      </div>
-
-
-      <div class="contact-grid">
-
-
-        <article class="contact-card">
+        <div class="contact-card">
 
           <div class="contact-avatar">
             KL
@@ -1185,24 +1303,24 @@
 
           <div>
 
-            <h3>
+            <strong>
               Professor Kurt Langfeld
-            </h3>
+            </strong>
 
-            <p>
+            <span>
               Dean, CDMS
-            </p>
+            </span>
 
             <a href="mailto:K.Langfeld@westernsydney.edu.au">
-              K.Langfeld@westernsydney.edu.au
+              Contact Kurt
             </a>
 
           </div>
 
-        </article>
+        </div>
 
 
-        <article class="contact-card">
+        <div class="contact-card">
 
           <div class="contact-avatar">
             KM
@@ -1210,24 +1328,24 @@
 
           <div>
 
-            <h3>
+            <strong>
               Associate Professor Kenan M. Matawie
-            </h3>
+            </strong>
 
-            <p>
+            <span>
               Director, HDR &amp; Honours
-            </p>
+            </span>
 
             <a href="mailto:K.Matawie@westernsydney.edu.au">
-              K.Matawie@westernsydney.edu.au
+              Contact Kenan
             </a>
 
           </div>
 
-        </article>
+        </div>
 
 
-        <article class="contact-card">
+        <div class="contact-card">
 
           <div class="contact-avatar">
             AG
@@ -1235,24 +1353,24 @@
 
           <div>
 
-            <h3>
+            <strong>
               Professor Athula Ginige
-            </h3>
+            </strong>
 
-            <p>
+            <span>
               Director, Research
-            </p>
+            </span>
 
             <a href="mailto:A.Ginige@westernsydney.edu.au">
-              A.Ginige@westernsydney.edu.au
+              Contact Athula
             </a>
 
           </div>
 
-        </article>
+        </div>
 
 
-        <article class="contact-card">
+        <div class="contact-card">
 
           <div class="contact-avatar">
             HDR
@@ -1260,27 +1378,27 @@
 
           <div>
 
-            <h3>
+            <strong>
               HDR Admin Contact
-            </h3>
+            </strong>
 
-            <p>
+            <span>
               CDMS HDR Administration
-            </p>
-
-            <span class="contact-coming-soon">
-              Contact details coming soon
             </span>
+
+            <em>
+              Contact details coming soon
+            </em>
 
           </div>
 
-        </article>
+        </div>
 
 
-      </div>
+      </section>
 
-    </section>
 
+    </main>
 
   </div>
 
@@ -1289,7 +1407,7 @@
        FOOTER
        ===================================================== -->
 
-  <footer class="site-footer">
+  <footer class="footer">
 
     <div>
 
@@ -1319,28 +1437,28 @@
 
     <div
       class="modal-backdrop"
-      data-close-modal="supervisorModal"
+      data-close="supervisorModal"
     ></div>
 
 
     <div
-      class="modal-dialog modal-dialog-wide"
+      class="modal-panel modal-wide"
       role="dialog"
       aria-modal="true"
-      aria-labelledby="supervisorModalTitle"
+      aria-labelledby="supervisorName"
     >
 
       <button
         class="modal-close"
         type="button"
-        data-close-modal="supervisorModal"
-        aria-label="Close supervisor profile"
+        data-close="supervisorModal"
+        aria-label="Close"
       >
         ×
       </button>
 
 
-      <div class="supervisor-modal-header">
+      <div class="supervisor-head">
 
         <img
           id="supervisorPhoto"
@@ -1350,15 +1468,13 @@
 
         <div>
 
-          <p class="eyebrow eyebrow-dark">
+          <p class="eyebrow">
             Supervisor profile
           </p>
 
-          <h2 id="supervisorModalTitle">
-          </h2>
+          <h2 id="supervisorName"></h2>
 
-          <p id="supervisorTitle">
-          </p>
+          <p id="supervisorTitle"></p>
 
         </div>
 
@@ -1368,7 +1484,7 @@
       <div class="modal-section">
 
         <h3>
-          Available for supervision
+          Available for Supervision
         </h3>
 
         <div
@@ -1426,11 +1542,11 @@
       <div class="modal-section">
 
         <h3>
-          Profile links
+          Profile Links
         </h3>
 
         <div
-          class="profile-links"
+          class="link-row"
           id="supervisorLinks"
         ></div>
 
@@ -1453,12 +1569,12 @@
 
     <div
       class="modal-backdrop"
-      data-close-modal="courseModal"
+      data-close="courseModal"
     ></div>
 
 
     <div
-      class="modal-dialog"
+      class="modal-panel"
       role="dialog"
       aria-modal="true"
       aria-labelledby="courseModalTitle"
@@ -1467,30 +1583,26 @@
       <button
         class="modal-close"
         type="button"
-        data-close-modal="courseModal"
-        aria-label="Close course details"
+        data-close="courseModal"
+        aria-label="Close"
       >
         ×
       </button>
 
 
-      <p class="eyebrow eyebrow-dark">
+      <p class="eyebrow">
         Research pathway
       </p>
 
-      <h2 id="courseModalTitle">
-      </h2>
+      <h2 id="courseModalTitle"></h2>
 
-      <p id="courseModalSummary">
-      </p>
+      <p id="courseModalSummary"></p>
 
-      <ul
-        class="course-modal-list"
-        id="courseModalList"
-      ></ul>
+      <ul id="courseModalList"></ul>
+
 
       <a
-        class="button button-primary button-full"
+        class="btn btn-maroon full"
         id="courseModalLink"
         href="#"
         target="_blank"
@@ -1506,9 +1618,6 @@
 
   <!-- =====================================================
        SEARCH CDMS MODAL
-
-       Laila removed.
-       Generic HDR Admin Contact retained.
        ===================================================== -->
 
   <div
@@ -1519,12 +1628,12 @@
 
     <div
       class="modal-backdrop"
-      data-close-modal="cdmsSearchModal"
+      data-close="cdmsSearchModal"
     ></div>
 
 
     <div
-      class="modal-dialog modal-dialog-wide"
+      class="modal-panel modal-wide"
       role="dialog"
       aria-modal="true"
       aria-labelledby="cdmsSearchTitle"
@@ -1533,14 +1642,14 @@
       <button
         class="modal-close"
         type="button"
-        data-close-modal="cdmsSearchModal"
-        aria-label="Close Search CDMS"
+        data-close="cdmsSearchModal"
+        aria-label="Close"
       >
         ×
       </button>
 
 
-      <p class="eyebrow eyebrow-dark">
+      <p class="eyebrow">
         Explore CDMS
       </p>
 
@@ -1557,7 +1666,7 @@
       <div class="search-grid">
 
 
-        <div class="field-group field-full">
+        <div class="field-group full-row">
 
           <label for="cdmsKeyword">
             Keyword
@@ -1600,11 +1709,11 @@
             </option>
 
             <option value="mres">
-              Master of Research (MRes)
+              Master of Research
             </option>
 
             <option value="mphil">
-              Master of Philosophy (MPhil)
+              Master of Philosophy
             </option>
 
             <option value="mict">
@@ -1624,7 +1733,7 @@
         </div>
 
 
-        <div class="field-group field-full">
+        <div class="field-group full-row">
 
           <label for="cdmsArea">
             Area / Subject
@@ -1636,35 +1745,35 @@
               Any research area
             </option>
 
-            <option value="Artificial Intelligence">
+            <option>
               Artificial Intelligence
             </option>
 
-            <option value="Data Science">
+            <option>
               Data Science
             </option>
 
-            <option value="Statistics">
+            <option>
               Statistics
             </option>
 
-            <option value="Mathematics">
+            <option>
               Mathematics
             </option>
 
-            <option value="Health Informatics">
+            <option>
               Health Informatics
             </option>
 
-            <option value="Machine Learning">
+            <option>
               Machine Learning
             </option>
 
-            <option value="Distributed Systems">
+            <option>
               Distributed Systems
             </option>
 
-            <option value="Cyber Security">
+            <option>
               Cyber Security
             </option>
 
@@ -1673,19 +1782,19 @@
         </div>
 
 
-        <div class="search-actions field-full">
+        <div class="search-actions full-row">
 
           <button
-            class="button button-primary"
             id="runCdmsSearchBtn"
+            class="btn btn-maroon"
             type="button"
           >
             Search CDMS
           </button>
 
           <button
-            class="button button-light"
             id="resetCdmsSearchBtn"
+            class="btn btn-soft"
             type="button"
           >
             Clear
@@ -1703,7 +1812,7 @@
           Research Links
         </h3>
 
-        <div class="profile-links">
+        <div class="link-row">
 
           <a
             href="https://www.westernsydney.edu.au/schools/socdms/research"
@@ -1742,22 +1851,23 @@
       </div>
 
 
-      <div class="modal-section admin-modal-card">
+      <div class="admin-modal">
 
-        <h3>
+        <strong>
           HDR Admin Contact
-        </h3>
+        </strong>
 
         <p>
-          General questions about research applications,
-          administration and candidature.
+          General Higher Degree Research enquiries,
+          applications and administration.
         </p>
 
-        <span class="contact-coming-soon">
+        <span>
           Contact details coming soon
         </span>
 
       </div>
+
 
     </div>
 
@@ -1769,159 +1879,6 @@
        ===================================================== -->
 
   <script>
-
-    /*
-     * Broad area mapping used for the prototype filter.
-     * This does NOT expose the protected detailed supervisor
-     * research-interest fields.
-     *
-     * We can replace this map later with the final approved
-     * supervisor-to-area mapping.
-     */
-
-    const areaMap = {
-
-      kenan: [
-        "Statistics & Mathematical Sciences",
-        "Data Science & Analytics",
-        "Digital Health"
-      ],
-
-      rodrigo: [
-        "Computing Systems",
-        "Data Science & Analytics"
-      ],
-
-      bahman: [
-        "Computing Systems",
-        "Data Science & Analytics"
-      ],
-
-      james: [
-        "Statistics & Mathematical Sciences"
-      ],
-
-      mengfan: [
-        "Artificial Intelligence",
-        "Data Science & Analytics"
-      ],
-
-      junda: [
-        "Artificial Intelligence",
-        "Computing Systems"
-      ],
-
-      zhigang: [
-        "Computing Systems"
-      ],
-
-      rhys: [
-        "Statistics & Mathematical Sciences"
-      ],
-
-      anupama: [
-        "Information Systems & ICT"
-      ],
-
-      weisheng: [
-        "Computing Systems"
-      ],
-
-      jolin: [
-        "Artificial Intelligence",
-        "Data Science & Analytics"
-      ],
-
-      farnaz: [
-        "Artificial Intelligence",
-        "Information Systems & ICT"
-      ],
-
-      rosalind: [
-        "Artificial Intelligence",
-        "Information Systems & ICT"
-      ],
-
-      quang: [
-        "Data Science & Analytics",
-        "Artificial Intelligence"
-      ],
-
-      nabil: [
-        "Information Systems & ICT"
-      ],
-
-      jim: [
-        "Digital Health",
-        "Data Science & Analytics"
-      ],
-
-      tomas: [
-        "Artificial Intelligence",
-        "Computing Systems"
-      ],
-
-      nicholas: [
-        "Cybersecurity & Privacy",
-        "Computing Systems"
-      ],
-
-      ana: [
-        "Information Systems & ICT"
-      ],
-
-      dongmo: [
-        "Artificial Intelligence",
-        "Statistics & Mathematical Sciences"
-      ],
-
-      omar: [
-        "Artificial Intelligence",
-        "Information Systems & ICT"
-      ],
-
-      vernon: [
-        "Artificial Intelligence",
-        "Computing Systems"
-      ],
-
-      thanhtung: [
-        "Computing Systems",
-        "Data Science & Analytics"
-      ],
-
-      azadeh: [
-        "Artificial Intelligence",
-        "Digital Health"
-      ],
-
-      laurence: [
-        "Data Science & Analytics",
-        "Artificial Intelligence"
-      ],
-
-      farhad: [
-        "Artificial Intelligence",
-        "Data Science & Analytics"
-      ],
-
-      liwan: [
-        "Data Science & Analytics",
-        "Statistics & Mathematical Sciences"
-      ],
-
-      evan: [
-        "Statistics & Mathematical Sciences",
-        "Data Science & Analytics"
-      ],
-
-      jinglei: [
-        "Artificial Intelligence",
-        "Data Science & Analytics"
-      ]
-
-    };
-
 
     const placeholderThemes =
       "Broad research-area information will be added after content approval.";
@@ -1936,31 +1893,30 @@
     ];
 
 
-    const sharedSupervisorAvatar =
+    const sharedAvatar =
       "images/supervisors/Profile Avatar.jpg";
 
 
     function makeSupervisor(
       name,
       availability,
-      links
+      links = []
     ) {
 
       return {
 
-        name: name,
+        name,
 
         title:
           "Research Supervisor",
 
         photo:
-          sharedSupervisorAvatar,
+          sharedAvatar,
 
         email:
           "",
 
-        availability:
-          availability,
+        availability,
 
         themes:
           placeholderThemes,
@@ -1971,17 +1927,16 @@
         projects:
           placeholderProjects.slice(),
 
-        links:
-          links
+        links
 
       };
 
     }
 
 
-    /*
-     * Supervisor list retained from the earlier dataset.
-     */
+    /* =====================================================
+       SUPERVISORS
+       ===================================================== */
 
     const supervisors = {
 
@@ -2312,9 +2267,7 @@
             "MPhil: Yes",
             "MRes: Yes",
             "PhD: Yes"
-          ],
-
-          []
+          ]
 
         ),
 
@@ -2513,9 +2466,7 @@
             "MPhil: Yes",
             "MRes: Yes",
             "PhD: Yes"
-          ],
-
-          []
+          ]
 
         ),
 
@@ -2590,9 +2541,7 @@
             "MPhil: Yes",
             "MRes: Yes",
             "PhD: Yes"
-          ],
-
-          []
+          ]
 
         ),
 
@@ -2609,9 +2558,7 @@
             "MPhil: Yes",
             "MRes: Yes",
             "PhD: Yes"
-          ],
-
-          []
+          ]
 
         ),
 
@@ -2929,10 +2876,158 @@
 
 
     /* =====================================================
-       COURSE DETAILS
+       SAFE BROAD AREA MAPPING
        ===================================================== */
 
-    const courseDetails = {
+    const areaMap = {
+
+      kenan: [
+        "Statistics & Mathematical Sciences",
+        "Data Science & Analytics",
+        "Digital Health"
+      ],
+
+      rodrigo: [
+        "Computing Systems",
+        "Data Science & Analytics"
+      ],
+
+      bahman: [
+        "Computing Systems",
+        "Data Science & Analytics"
+      ],
+
+      james: [
+        "Statistics & Mathematical Sciences"
+      ],
+
+      mengfan: [
+        "Artificial Intelligence",
+        "Data Science & Analytics"
+      ],
+
+      junda: [
+        "Artificial Intelligence",
+        "Computing Systems"
+      ],
+
+      zhigang: [
+        "Computing Systems"
+      ],
+
+      rhys: [
+        "Statistics & Mathematical Sciences"
+      ],
+
+      anupama: [
+        "Information Systems & ICT"
+      ],
+
+      weisheng: [
+        "Computing Systems"
+      ],
+
+      jolin: [
+        "Artificial Intelligence",
+        "Data Science & Analytics"
+      ],
+
+      farnaz: [
+        "Artificial Intelligence",
+        "Information Systems & ICT"
+      ],
+
+      rosalind: [
+        "Artificial Intelligence",
+        "Information Systems & ICT"
+      ],
+
+      quang: [
+        "Data Science & Analytics",
+        "Artificial Intelligence"
+      ],
+
+      nabil: [
+        "Information Systems & ICT"
+      ],
+
+      jim: [
+        "Digital Health",
+        "Data Science & Analytics"
+      ],
+
+      tomas: [
+        "Artificial Intelligence",
+        "Computing Systems"
+      ],
+
+      nicholas: [
+        "Cybersecurity & Privacy",
+        "Computing Systems"
+      ],
+
+      ana: [
+        "Information Systems & ICT"
+      ],
+
+      dongmo: [
+        "Artificial Intelligence",
+        "Statistics & Mathematical Sciences"
+      ],
+
+      omar: [
+        "Artificial Intelligence",
+        "Information Systems & ICT"
+      ],
+
+      vernon: [
+        "Artificial Intelligence",
+        "Computing Systems"
+      ],
+
+      thanhtung: [
+        "Computing Systems",
+        "Data Science & Analytics"
+      ],
+
+      azadeh: [
+        "Artificial Intelligence",
+        "Digital Health"
+      ],
+
+      laurence: [
+        "Data Science & Analytics",
+        "Artificial Intelligence"
+      ],
+
+      farhad: [
+        "Artificial Intelligence",
+        "Data Science & Analytics"
+      ],
+
+      liwan: [
+        "Data Science & Analytics",
+        "Statistics & Mathematical Sciences"
+      ],
+
+      evan: [
+        "Statistics & Mathematical Sciences",
+        "Data Science & Analytics"
+      ],
+
+      jinglei: [
+        "Artificial Intelligence",
+        "Data Science & Analytics"
+      ]
+
+    };
+
+
+    /* =====================================================
+       COURSE MODAL DATA
+       ===================================================== */
+
+    const courses = {
 
 
       mictres: {
@@ -3017,7 +3112,7 @@
 
 
     /* =====================================================
-       SEARCH CDMS LINKS
+       SEARCH LINKS
        ===================================================== */
 
     const degreeLinks = {
@@ -3040,7 +3135,7 @@
     };
 
 
-    const researcherLinks = {
+    const knownResearchers = {
 
       "kurt langfeld":
         "https://researchers.westernsydney.edu.au/en/persons/kurt-langfeld/",
@@ -3067,7 +3162,7 @@
 
 
     /* =====================================================
-       SUPERVISOR FILTERING
+       FILTERING
        ===================================================== */
 
     const supervisorSelect =
@@ -3104,24 +3199,26 @@
       }
 
 
-      const entry =
-        supervisor.availability.find(
-          item =>
-            item
-              .toLowerCase()
-              .startsWith(
-                course.toLowerCase() + ":"
-              )
-        );
+      const item =
+        supervisor
+          .availability
+          .find(
+            x =>
+              x
+                .toLowerCase()
+                .startsWith(
+                  course.toLowerCase() + ":"
+                )
+          );
 
 
-      if (!entry) {
+      if (!item) {
         return false;
       }
 
 
       const status =
-        entry
+        item
           .split(":")
           .slice(1)
           .join(":")
@@ -3138,33 +3235,13 @@
     }
 
 
-    function areaMatch(
-      id,
-      area
-    ) {
-
-      if (!area) {
-        return true;
-      }
-
-
-      return (
-        areaMap[id] || []
-      )
-      .includes(
-        area
-      );
-
-    }
-
-
     function updateSupervisorOptions() {
 
-      const selectedArea =
+      const area =
         areaFilter.value;
 
 
-      const selectedCourse =
+      const course =
         courseFilter.value;
 
 
@@ -3179,14 +3256,22 @@
           )
           .filter(
             ([id, supervisor]) =>
-              areaMatch(
-                id,
-                selectedArea
+              (
+                !area
+                ||
+                (
+                  areaMap[id]
+                  ||
+                  []
+                )
+                .includes(
+                  area
+                )
               )
               &&
               courseMatch(
                 supervisor,
-                selectedCourse
+                course
               )
           )
           .sort(
@@ -3241,54 +3326,46 @@
       }
 
 
-      const parts =
-        [];
-
-
-      if (selectedArea) {
-        parts.push(
-          selectedArea
+      const bits =
+        [
+          area,
+          course
+        ]
+        .filter(
+          Boolean
         );
-      }
 
 
-      if (selectedCourse) {
-        parts.push(
-          selectedCourse
-        );
-      }
-
-
-      if (parts.length) {
-
-        filterStatus.textContent =
+      filterStatus.textContent =
+        bits.length
+        ?
+        (
           matches.length
           +
           " supervisor"
           +
           (
             matches.length === 1
-            ? ""
-            : "s"
+            ?
+            ""
+            :
+            "s"
           )
           +
           " match "
           +
-          parts.join(
+          bits.join(
             " + "
-          );
-
-      }
-      else {
-
-        filterStatus.textContent =
+          )
+        )
+        :
+        (
           "Showing all "
           +
           matches.length
           +
-          " supervisors";
-
-      }
+          " supervisors"
+        );
 
     }
 
@@ -3307,37 +3384,26 @@
         );
 
 
-      modal.classList.add(
-        "is-open"
-      );
-
-
-      modal.setAttribute(
-        "aria-hidden",
-        "false"
-      );
-
-
-      document.body.classList.add(
-        "modal-open"
-      );
-
-
-      const focusable =
-        modal.querySelector(
-          "button, a, input, select"
+      modal
+        .classList
+        .add(
+          "open"
         );
 
 
-      if (focusable) {
-
-        setTimeout(
-          () =>
-            focusable.focus(),
-          50
+      modal
+        .setAttribute(
+          "aria-hidden",
+          "false"
         );
 
-      }
+
+      document
+        .body
+        .classList
+        .add(
+          "modal-open"
+        );
 
     }
 
@@ -3352,26 +3418,32 @@
         );
 
 
-      modal.classList.remove(
-        "is-open"
-      );
+      modal
+        .classList
+        .remove(
+          "open"
+        );
 
 
-      modal.setAttribute(
-        "aria-hidden",
-        "true"
-      );
+      modal
+        .setAttribute(
+          "aria-hidden",
+          "true"
+        );
 
 
       if (
         !document.querySelector(
-          ".modal.is-open"
+          ".modal.open"
         )
       ) {
 
-        document.body.classList.remove(
-          "modal-open"
-        );
+        document
+          .body
+          .classList
+          .remove(
+            "modal-open"
+          );
 
       }
 
@@ -3379,10 +3451,10 @@
 
 
     /* =====================================================
-       SUPERVISOR PROFILE
+       OPEN SUPERVISOR
        ===================================================== */
 
-    function openSupervisorProfile(
+    function openSupervisor(
       id
     ) {
 
@@ -3403,7 +3475,7 @@
 
       document
         .getElementById(
-          "supervisorModalTitle"
+          "supervisorName"
         )
         .textContent =
         supervisor.name;
@@ -3417,21 +3489,19 @@
         supervisor.title;
 
 
-      const photo =
+      const image =
         document.getElementById(
           "supervisorPhoto"
         );
 
 
-      photo.src =
+      image.src =
         supervisor.photo;
 
 
-      photo.alt =
+      image.alt =
         supervisor.name;
 
-
-      /* AVAILABILITY */
 
       const availability =
         document.getElementById(
@@ -3455,7 +3525,7 @@
 
 
             badge.className =
-              "status-badge";
+              "badge";
 
 
             badge.textContent =
@@ -3485,8 +3555,6 @@
         .textContent =
         supervisor.interests;
 
-
-      /* PROJECTS */
 
       const projects =
         document.getElementById(
@@ -3521,51 +3589,28 @@
         );
 
 
-      /* CONTACT */
-
       const contact =
         document.getElementById(
           "supervisorContact"
         );
 
 
-      contact.innerHTML =
-        "";
-
-
       if (
         supervisor.email
       ) {
 
-        const link =
-          document.createElement(
-            "a"
-          );
-
-
-        link.className =
-          "button button-secondary";
-
-
-        link.href =
-          "mailto:"
+        contact.innerHTML =
+          '<a class="btn btn-maroon" href="mailto:'
           +
-          supervisor.email;
-
-
-        link.textContent =
-          "Contact by email";
-
-
-        contact.appendChild(
-          link
-        );
+          supervisor.email
+          +
+          '">Contact by email</a>';
 
       }
       else {
 
         contact.innerHTML =
-          '<span class="contact-coming-soon">'
+          '<span class="coming-soon">'
           +
           'Contact information available soon — watch this space.'
           +
@@ -3573,8 +3618,6 @@
 
       }
 
-
-      /* PROFILE LINKS */
 
       const links =
         document.getElementById(
@@ -3628,7 +3671,7 @@
       else {
 
         links.innerHTML =
-          '<span class="contact-coming-soon">'
+          '<span class="coming-soon">'
           +
           'Profile links are not currently available.'
           +
@@ -3648,7 +3691,7 @@
       .addEventListener(
         "change",
         () =>
-          openSupervisorProfile(
+          openSupervisor(
             supervisorSelect.value
           )
       );
@@ -3698,51 +3741,34 @@
 
 
     /* =====================================================
-       RESEARCH AREA BUTTONS
+       FIND SUPERVISOR CTA
        ===================================================== */
 
     document
-      .querySelectorAll(
-        "[data-area-jump]"
+      .getElementById(
+        "jumpToFinderBtn"
       )
-      .forEach(
-        button => {
+      .addEventListener(
+        "click",
+        () => {
 
-          button.addEventListener(
-            "click",
-            () => {
+          document
+            .getElementById(
+              "find-supervisor"
+            )
+            .scrollIntoView({
+              behavior:
+                "smooth",
 
-              areaFilter.value =
-                button.dataset.areaJump;
-
-
-              courseFilter.value =
-                "";
-
-
-              updateSupervisorOptions();
-
-
-              document
-                .getElementById(
-                  "find-supervisor"
-                )
-                .scrollIntoView({
-                  behavior:
-                    "smooth",
-
-                  block:
-                    "start"
-                });
+              block:
+                "start"
+            });
 
 
-              setTimeout(
-                () =>
-                  areaFilter.focus(),
-                500
-              );
-
-            }
+          setTimeout(
+            () =>
+              supervisorSelect.focus(),
+            500
           );
 
         }
@@ -3750,7 +3776,60 @@
 
 
     /* =====================================================
-       COURSE DETAILS
+       AREA TILES
+       ===================================================== */
+
+    document
+      .querySelectorAll(
+        ".area-tile"
+      )
+      .forEach(
+        button => {
+
+          button
+            .addEventListener(
+              "click",
+              () => {
+
+                areaFilter.value =
+                  button.dataset.area;
+
+
+                courseFilter.value =
+                  "";
+
+
+                updateSupervisorOptions();
+
+
+                document
+                  .getElementById(
+                    "find-supervisor"
+                  )
+                  .scrollIntoView({
+                    behavior:
+                      "smooth",
+
+                    block:
+                      "start"
+                  });
+
+
+                setTimeout(
+                  () =>
+                    areaFilter.focus(),
+                  500
+                );
+
+              }
+            );
+
+        }
+      );
+
+
+    /* =====================================================
+       COURSE MODALS
        ===================================================== */
 
     document
@@ -3760,77 +3839,80 @@
       .forEach(
         button => {
 
-          button.addEventListener(
-            "click",
-            () => {
+          button
+            .addEventListener(
+              "click",
+              () => {
 
-              const course =
-                courseDetails[
-                  button.dataset.course
-                ];
-
-
-              document
-                .getElementById(
-                  "courseModalTitle"
-                )
-                .textContent =
-                course.title;
+                const course =
+                  courses[
+                    button.dataset.course
+                  ];
 
 
-              document
-                .getElementById(
-                  "courseModalSummary"
-                )
-                .textContent =
-                course.summary;
+                document
+                  .getElementById(
+                    "courseModalTitle"
+                  )
+                  .textContent =
+                  course.title;
 
 
-              const list =
-                document.getElementById(
-                  "courseModalList"
-                );
+                document
+                  .getElementById(
+                    "courseModalSummary"
+                  )
+                  .textContent =
+                  course.summary;
 
 
-              list.innerHTML =
-                "";
-
-
-              course.items.forEach(
-                item => {
-
-                  const li =
-                    document.createElement(
-                      "li"
-                    );
-
-
-                  li.textContent =
-                    item;
-
-
-                  list.appendChild(
-                    li
+                const list =
+                  document.getElementById(
+                    "courseModalList"
                   );
 
-                }
-              );
+
+                list.innerHTML =
+                  "";
 
 
-              document
-                .getElementById(
-                  "courseModalLink"
-                )
-                .href =
-                course.link;
+                course
+                  .items
+                  .forEach(
+                    item => {
+
+                      const li =
+                        document.createElement(
+                          "li"
+                        );
 
 
-              openModal(
-                "courseModal"
-              );
+                      li.textContent =
+                        item;
 
-            }
-          );
+
+                      list.appendChild(
+                        li
+                      );
+
+                    }
+                  );
+
+
+                document
+                  .getElementById(
+                    "courseModalLink"
+                  )
+                  .href =
+                  course.link;
+
+
+                openModal(
+                  "courseModal"
+                );
+
+              }
+            );
 
         }
       );
@@ -3855,18 +3937,19 @@
 
     document
       .querySelectorAll(
-        "[data-close-modal]"
+        "[data-close]"
       )
       .forEach(
         element => {
 
-          element.addEventListener(
-            "click",
-            () =>
-              closeModal(
-                element.dataset.closeModal
-              )
-          );
+          element
+            .addEventListener(
+              "click",
+              () =>
+                closeModal(
+                  element.dataset.close
+                )
+            );
 
         }
       );
@@ -3884,7 +3967,7 @@
 
             document
               .querySelectorAll(
-                ".modal.is-open"
+                ".modal.open"
               )
               .forEach(
                 modal =>
@@ -3914,16 +3997,13 @@
             "cdmsArea"
           ]
           .forEach(
-            id => {
-
+            id =>
               document
                 .getElementById(
                   id
                 )
                 .value =
-                "";
-
-            }
+                ""
           );
 
 
@@ -3972,7 +4052,7 @@
     }
 
 
-    function runCdmsSearch() {
+    function runSearch() {
 
       const keyword =
         document
@@ -4010,28 +4090,21 @@
 
       if (
         name
+        &&
+        knownResearchers[
+          name.toLowerCase()
+        ]
       ) {
 
-        const direct =
-          researcherLinks[
+        window.open(
+          knownResearchers[
             name.toLowerCase()
-          ];
+          ],
+          "_blank",
+          "noopener,noreferrer"
+        );
 
-
-        if (
-          direct
-        ) {
-
-          window.open(
-            direct,
-            "_blank",
-            "noopener,noreferrer"
-          );
-
-
-          return;
-
-        }
+        return;
 
       }
 
@@ -4044,28 +4117,23 @@
         area
       ) {
 
-        const query =
-          [
-            name,
-            keyword,
-            area
-          ]
-          .filter(
-            Boolean
-          )
-          .join(
-            " "
-          );
-
-
         window.open(
           researcherSearchUrl(
-            query
+            [
+              name,
+              keyword,
+              area
+            ]
+            .filter(
+              Boolean
+            )
+            .join(
+              " "
+            )
           ),
           "_blank",
           "noopener,noreferrer"
         );
-
 
         return;
 
@@ -4088,7 +4156,6 @@
           "noopener,noreferrer"
         );
 
-
         return;
 
       }
@@ -4109,7 +4176,7 @@
       )
       .addEventListener(
         "click",
-        runCdmsSearch
+        runSearch
       );
 
 
@@ -4133,7 +4200,7 @@
                 "Enter"
               ) {
 
-                runCdmsSearch();
+                runSearch();
 
               }
 
@@ -4144,78 +4211,6 @@
     );
 
 
-    /* =====================================================
-       SUBTLE SCROLL ANIMATION
-       ===================================================== */
-
-    const observer =
-      "IntersectionObserver" in window
-      ?
-      new IntersectionObserver(
-        entries => {
-
-          entries.forEach(
-            entry => {
-
-              if (
-                entry.isIntersecting
-              ) {
-
-                entry
-                  .target
-                  .classList
-                  .add(
-                    "is-visible"
-                  );
-
-
-                observer.unobserve(
-                  entry.target
-                );
-
-              }
-
-            }
-          );
-
-        },
-        {
-          threshold:
-            0.12
-        }
-      )
-      :
-      null;
-
-
-    document
-      .querySelectorAll(
-        ".reveal"
-      )
-      .forEach(
-        element => {
-
-          if (
-            observer
-          ) {
-
-            observer.observe(
-              element
-            );
-
-          }
-          else {
-
-            element.classList.add(
-              "is-visible"
-            );
-
-          }
-
-        }
-      );
-
-
     /* INITIALISE */
 
     updateSupervisorOptions();
@@ -4223,5 +4218,4 @@
   </script>
 
 </body>
-
 </html>
